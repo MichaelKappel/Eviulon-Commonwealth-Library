@@ -39,15 +39,15 @@ def main():
         slug=p.stem;route_files[f'/api/v1/books/{slug}/toc/']=str(p.relative_to(ROOT))
     for p in (ROOT/'api-cache/v1/research').glob('*/*.json'):
         group=p.parent.name;route_files[f'/api/v1/research/{group}/{p.stem}/']=str(p.relative_to(ROOT))
-    # Enumerate all 3,478 exact-citation JSON snapshots and compare against source at build time.
+    # Enumerate all 3,517 exact-citation JSON snapshots and compare against source at build time.
     for p in (ROOT/'api-cache/v1/citations/books').glob('*/*.json'):
         route_files[f'/api/v1/books/{p.parent.name}/citations/{p.stem}/']=str(p.relative_to(ROOT))
     for p in (ROOT/'api-cache/v1/citations/research').glob('*/*/*.json'):
         route_files[f'/api/v1/research/{p.parent.parent.name}/{p.parent.name}/parts/{p.stem}/citation/']=str(p.relative_to(ROOT))
-    check('Expected snapshot inventory 3719',len(route_files)==3719)
-    check('Exactly 3478 static canonical citation routes',sum('/citations/' in r or r.endswith('/citation/') for r in route_files)==3478)
+    check('Expected snapshot inventory 3762',len(route_files)==3762)
+    check('Exactly 3517 static canonical citation routes',sum('/citations/' in r or r.endswith('/citation/') for r in route_files)==3517)
     # The static catalog is tested exhaustively over HTTP, citation snapshots are
-    # checked exhaustively by PHP --check and sampled across all 14 books and
+    # checked exhaustively by PHP --check and sampled across all 16 books and
     # both research collections via HTTP to bound QA duration.
     citation_routes=sorted(r for r in route_files if '/citations/' in r or r.endswith('/citation/'))
     all_catalog_routes=sorted(r for r in route_files if r not in citation_routes)
@@ -96,13 +96,13 @@ def main():
             check('HEAD bodyless '+route,sh==200 and bh==b'')
         if route in ('/api/v1/books/','/api/v1/research/'):
             o=json.loads(body)
-            check('books 14 '+route,len(o.get('books',[]))==14 if 'books' in route else o.get('total')==210)
+            check('books 15 '+route,len(o.get('books',[]))==16 if 'books' in route else o.get('total')==210)
             etag=header(h,'ETag')
             s,h2,b2=req(base,route,headers={'If-None-Match':etag})
             check('conditional 304 '+route,s==304 and b2==b'')
             s,h2,b2=req(base,route,method='HEAD')
             check('HEAD 200 bodyless '+route,s==200 and b2==b'')
-    for path in ['/robots.txt','/llms.txt','/sitemap.xml','/sitemap-research.xml','/openapi.json','/ai/knowledge.json','/ai/source-registry.jsonld','/ai/discovery-attestation.json','/feeds/books.atom']:
+    for path in ['/robots.txt','/llms.txt','/sitemap.xml','/sitemap-research.xml','/openapi.json','/ai/knowledge.json','/ai/source-registry.jsonld','/ai/discovery-attestation.json','/ai/ingestion-readiness.json','/ai/dataset-record.schema.json','/ai/concept-guide.schema.json','/ai/ingestion-evidence.schema.json','/feeds/books.atom']:
         s,h,b=req(base,path)
         check('discovery HTTP 200 '+path,s==200 and len(b)>0)
         if opts.strict_web_server:
@@ -116,9 +116,9 @@ def main():
     if ms==200:
         m=json.loads(mb)
         check('manifest release ID',m.get('release_id')==(ROOT/'RELEASE_ID.txt').read_text().strip())
-        check('manifest 7485 resources',m.get('total')==7485)
-        check('no bulk text in manifest',m.get('source_text_exported') is False)
-        check('counts 3719/3702/21/26/17',m.get('counts')=={'api_snapshot':3719,'canonical_html':3702,'topic_html':21,'discovery':26,'asset':17})
+        check('manifest 7638 resources',m.get('total')==7638)
+        check('owner-approved bulk book text in manifest',m.get('source_text_exported') is True)
+        check('counts 3762/3743/21/43/19/45',m.get('counts')=={'api_snapshot':3762,'canonical_html':3743,'topic_html':21,'discovery':44,'asset':20,'book_download':48})
         if opts.strict_web_server:
             check('manifest no PHP',not header(mh,'X-Powered-By'))
             check('manifest ETag',bool(header(mh,'ETag')))

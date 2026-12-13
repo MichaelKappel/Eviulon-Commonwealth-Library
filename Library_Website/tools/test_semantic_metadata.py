@@ -46,17 +46,17 @@ def main():
     books=json.loads((root/'data/books.json').read_text())
     reports=json.loads((root/'data/research/reports.json').read_text())
     bmap={b['slug']:b for b in books};rmap={r['url']:r for r in reports}
-    ok(len(books)==14 and sum(x['page_count'] for x in books)==1925,'14 books and 1925 print pages')
-    ok(len(reports)==210 and sum(x['parts'] for x in reports)==1553,'210 reports and 1553 sections')
+    ok(len(books)==16 and sum(x['page_count'] for x in books)==1964,'16 books and 1964 print pages')
+    ok(len(reports)==210 and sum(x['parts'] for x in reports)==1653,'210 reports and 1553 sections')
     original_headings=0
     for b in books:
         headings=json.loads((root/'data/sections'/f'{b["slug"]}.json').read_text())
         original_headings+=sum(s['category']=='chapter' for s in headings)
-    ok(original_headings==219,'219 source-verified chapter headings')
+    ok(original_headings==233,'233 source-verified chapter headings')
     url_list=[]
     for entry in ET.parse(root/'sitemap.xml').findall('.//{*}loc'):
         url_list.extend(node.text for node in ET.parse(root/entry.text.rsplit('/',1)[-1]).findall('.//{*}loc'))
-    ok(len(url_list)==3729 and len(set(url_list))==3729,'3729 distinct canonical sitemap URLs')
+    ok(len(url_list)==3770 and len(set(url_list))==3770,'3770 distinct canonical sitemap URLs')
     ok(BASE+'/research/' in url_list,'Research directory is crawlable')
     ok(sum(url.startswith(BASE+'/research/') for url in url_list)==1764,'All supplemental research URLs including directory')
     print('METADATA_STATIC_PASS',checked,'source/sitemap assertions',flush=True)
@@ -152,7 +152,7 @@ def main():
             ok(og_type==['website'],'Section OG website '+path)
             counts['research_section']+=1
         else:counts['other']+=1
-    ok(counts=={'print_page':1925,'book':14,'research_dir':1,'research':210,'research_section':1553,'other':26},'Exhaustive URL category coverage '+str(counts))
+    ok(counts=={'print_page':1964,'book':15,'research_dir':1,'research':210,'research_section':1553,'other':26},'Exhaustive URL category coverage '+str(counts))
     for collection in ('Eviulon','Evulgare'):
         with urlopen(args.http.rstrip('/')+'/research/?collection='+collection,timeout=30) as response:
             ok(response.status==200,'Filter responds '+collection)

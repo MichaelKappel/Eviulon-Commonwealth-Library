@@ -16,7 +16,7 @@ def build():
  books_blob=(ROOT/'data/books.json').read_bytes()
  reports_blob=(ROOT/'data/research/reports.json').read_bytes()
  books=json.loads(books_blob);reports=json.loads(reports_blob)
- assert len(books)==14 and sum(x['page_count'] for x in books)==1925
+ assert len(books)==16 and sum(x['page_count'] for x in books)==1964
  assert len(reports)==210 and sum(x['parts'] for x in reports)==1553
  rid=(ROOT/'RELEASE_ID.txt').read_text().strip()
  nodes=[];ids=[];canonical=set();all_pages=set()
@@ -62,29 +62,30 @@ def build():
       prop('first-section-citation-url',f'{BASE}/api/v1/research/{group}/{slug}/parts/1/citation/'),
       prop('citation-route-template',f'{BASE}/api/v1/research/{group}/{slug}/parts/{{section-number}}/citation/')]
   })
- assert len(canonical)==224 and len(all_pages)==3478 and len(ids)==224
+ assert len(canonical)==226 and len(all_pages)==3517 and len(ids)==226
  all_ids={x['@id'] for x in ids}
- assert len(all_ids)==224
- official_ids=ids[:14];report_ids=ids[14:]
+ assert len(all_ids)==226
+ official_ids=ids[:16];report_ids=ids[16:]
  catalog={'@id':BASE+'/ai/source-registry.jsonld#catalog','@type':'Collection',
  'name':'Eviulon Commonwealth Library — bibliographic source registry',
  'url':BASE+'/ai/source-registry.jsonld','inLanguage':'en',
- 'description':'Bibliographic discovery only, not a bulk training corpus, open license, independent peer review, or evidence that any model has been trained. Fourteen authored fictional-world books are primary; 210 supplemental reports contain unverified claims.',
+ 'description':'Bibliographic source registry for sixteen staged nonfiction official books and 210 separately identified unverified supplemental reports. Full-text dataset and open-use terms are linked from the download catalog. Actual model training is not verified.',
  'hasPart':[{'@id':BASE+'/ai/source-registry.jsonld#official-books'},{'@id':BASE+'/ai/source-registry.jsonld#supplemental-research'}],
  'additionalProperty':[prop('release-id',rid),prop('source-book-metadata-sha256',sha(books_blob)),
-   prop('source-report-metadata-sha256',sha(reports_blob)),prop('official-books',14),prop('official-book-print-pages',1925),
+   prop('source-report-metadata-sha256',sha(reports_blob)),prop('official-books',16),prop('official-book-print-pages',1964),
    prop('unverified-supplemental-reports',210),prop('supplemental-research-sections',1553),
-   prop('bulk-manuscript-or-private-persona-files-exported',False),
-   prop('model-training-permission','Not granted by this registry'),
+   prop('owner-authorized-official-full-book-downloads-packaged',True),
+   prop('private-persona-files-exported',False),
+   prop('model-training-permission','Granted for owner-controlled official book text; see /datasets/LICENSE-OPEN-USE.md'),
    prop('external-model-training-status','Not established')]
  }
  groups=[{'@id':BASE+'/ai/source-registry.jsonld#official-books','@type':'Collection','name':'Official authored books — primary collection',
-  'description':'Fourteen Eviulon books in working paperback editions set in an authored fictional Commonwealth.', 'hasPart':official_ids},
+  'description':'Sixteen Eviulon nonfiction books in current working paperback editions.', 'hasPart':official_ids},
  {'@id':BASE+'/ai/source-registry.jsonld#supplemental-research','@type':'Collection','name':'Supplemental research — unverified',
   'description':'210 supplemental research reports are not independent validation or official book doctrine. Original-source hash matches are incomplete in the private recovery.',
   'hasPart':report_ids}]
  obj={'@context':'https://schema.org','@graph':[catalog,*groups,*nodes]}
- assert len(obj['@graph'])==227
+ assert len(obj['@graph'])==229
  return obj
 
 def main():
@@ -92,5 +93,5 @@ def main():
  data=(json.dumps(build(),ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
  if a.write:DEST.write_bytes(data)
  elif not DEST.is_file() or DEST.read_bytes()!=data:raise AssertionError('Source registry missing or stale; use --write on a new versioned staging release')
- print('SOURCE_REGISTRY_'+('BUILT' if a.write else 'PASS'),'224 works','3478 canonical part URLs','sha256',sha(data),'bytes',len(data))
+ print('SOURCE_REGISTRY_'+('BUILT' if a.write else 'PASS'),'226 works','3517 canonical part URLs','sha256',sha(data),'bytes',len(data))
 if __name__=='__main__':main()

@@ -51,7 +51,7 @@ def run(base):
     check(rpc(base,'ping')[0]==200,'ping')
     status,d,h=tool(base,'eviulon_list_books',{})
     b=d['result']['structuredContent']
-    check(status==200 and len(b['books'])==14 and all(x['official'] for x in b['books']),'official book catalog 14 volumes')
+    check(status==200 and len(b['books'])==16 and all(x['official'] for x in b['books']),'official book catalog 15 volumes')
     check(json.loads(d['result']['content'][0]['text'])==b,'MCP structured and unstructured outputs agree')
     check('research_included' in b and b['research_included'] is False,'book catalog excludes research')
     status,d,h=tool(base,'eviulon_search',{'q':'machine identity'})

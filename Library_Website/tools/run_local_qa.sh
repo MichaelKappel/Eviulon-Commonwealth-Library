@@ -19,6 +19,9 @@ php "$ROOT/tools/build_api_snapshots.php" --check
 python3 "$ROOT/tools/test_static_html_cache_integrity.py"
 python3 "$ROOT/tools/build_static_html.py" --check
 python3 "$ROOT/tools/build_topics.py" --check
+python3 "$ROOT/tools/test_topic_readability.py"
+python3 "$ROOT/tools/test_ingestion_readiness.py"
+python3 "$ROOT/tools/test_open_corpus_staging.py"
 python3 "$ROOT/tools/build_source_registry.py" --check
 python3 "$ROOT/tools/build_discovery_attestation.py" --check
 python3 "$ROOT/tools/test_discovery_attestation.py"
@@ -74,7 +77,7 @@ python3 "$ROOT/tools/test_independent_search.py" --http "$EVIULON_QA_URL"
 python3 "$ROOT/tools/test_faceted_search.py" --http "$EVIULON_QA_URL"
 php "$ROOT/tools/test_research_links.php"
 python3 "$ROOT/tools/test_research_links_http.py" --http "$EVIULON_QA_URL"
-echo '7/15 Discovery/HTTP security + all 1,925 official pages'
+echo '7/15 Discovery/HTTP security + all 1,964 official pages'
 python3 "$ROOT/tools/validate_discovery.py" --root "$ROOT" --http "$EVIULON_QA_URL" --full-pages
 python3 "$ROOT/tools/test_semantic_metadata.py" --root "$ROOT" --http "$EVIULON_QA_URL"
 echo '8/15 Retrieval quality, private gold boundaries, and chapter ranking'
@@ -102,6 +105,7 @@ php "$ROOT/tools/test_source_evidence_unit.php"
 python3 "$ROOT/tools/test_source_evidence.py" --http "$EVIULON_QA_URL"
 echo '11/15 Bounded local read-only agent production readiness'
 python3 "$ROOT/tools/live_agent_readiness.py" --base-url "$EVIULON_QA_URL"
+python3 "$ROOT/tools/ingestion_endpoint_audit.py" --base-url "$EVIULON_QA_URL" --out "$TMP/private/ingestion_http_audit.json"
 echo '12/15 Modern stateless MCP 2026-07-28 protocol, security and retrieval'
 python3 "$ROOT/tools/test_mcp.py" --http "$EVIULON_QA_URL"
 echo '13/15 Private monitoring and evidence export' 

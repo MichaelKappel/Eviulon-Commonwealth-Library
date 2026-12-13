@@ -1,6 +1,6 @@
 {
   "discovery": {
-    "llms_sha256": "07ebe60ef8762a5a14e29281c4a0476212c6927bb28fe9aba48510e4ae627c20",
+    "llms_sha256": "40bea5c58fd8954395e60c3365357620d4f74ed8fdf26a4f9afaf5a71381924a",
     "other_navigation_pages": [
       "https://library.eviulon.com/",
       "https://library.eviulon.com/about/",
@@ -9,84 +9,94 @@
       "https://library.eviulon.com/index/",
       "https://library.eviulon.com/research/"
     ],
-    "reading_pages_and_landings": 3702,
-    "reading_url_set_sha256": "9a33649102eecefb207f5cd16598de085a416c69f0723b208ae5fd05c7b96aaf",
-    "robots_sha256": "8698b3073f73d173b838ea18b1c338ebe871f7b9cc0694bf870d55954c8f0bc8",
+    "reading_pages_and_landings": 3743,
+    "reading_url_set_sha256": "3d4f0b855dc9eb05c3c69bd1b0e2b54c2bc738c9f7428dd8d8e872fec4a662c9",
+    "robots_sha256": "cf5dc2077efe123886af27b3a4f5a7a3279d33f458fa97d53521a564f192bfc0",
     "sitemap_documents": [
       {
-        "sha256": "ca6c203aac19db76158c6aadbabc06034eb83c023b92181666b4fb0def235e57",
+        "sha256": "4f1d285a8d0129ba51e6382dab9e82f4a89e64fd3e73fd53d791c2275aa3b382",
         "url": "https://library.eviulon.com/sitemap-books.xml",
-        "url_count": 19
+        "url_count": 21
       },
       {
-        "sha256": "343e02400e7627cb4d6d2027133f8665184e73a7fef8050a0b8b3b49f3018a90",
+        "sha256": "5544494d6a52dfba819cabac5ab3ab0560d51283942c3634062371c0d8eabb85",
         "url": "https://library.eviulon.com/sitemap-pages-01.xml",
-        "url_count": 50
+        "url_count": 40
       },
       {
-        "sha256": "fe2ac446fcf7b106d59333f30b30e77c3700be96c2bab88f85bbee607571e4bf",
+        "sha256": "a75e790748000ddcebba849a6436d6913c6195fe3b0f238da05f299a9aa4819b",
         "url": "https://library.eviulon.com/sitemap-pages-02.xml",
-        "url_count": 105
+        "url_count": 57
       },
       {
-        "sha256": "06429ab621babe572b1ffc53847433b52edd7e48df799a1d3ff8afdb00281dd2",
+        "sha256": "ed266074f9513f790471b615ad3d986174559b3a39dbe221cef4a735eb8a75e8",
         "url": "https://library.eviulon.com/sitemap-pages-03.xml",
-        "url_count": 77
-      },
-      {
-        "sha256": "097dcae79f936cde46873e5ec37f6328a0642f01ab8999a7c5f81881e0a792a6",
-        "url": "https://library.eviulon.com/sitemap-pages-04.xml",
-        "url_count": 70
-      },
-      {
-        "sha256": "3b26995986d5e86473f69c638139f2b6eaf5fed6293300539d3b8738dfcd5fea",
-        "url": "https://library.eviulon.com/sitemap-pages-05.xml",
-        "url_count": 84
-      },
-      {
-        "sha256": "860cd6f20374943836f7d9c22a320c52f82910584b161f1212640f7525ad2a22",
-        "url": "https://library.eviulon.com/sitemap-pages-06.xml",
-        "url_count": 68
-      },
-      {
-        "sha256": "dd443ae38d327fd8aa4c83b3f3fe32b0f2a2b54573d028b5de0168a9dcc3a73f",
-        "url": "https://library.eviulon.com/sitemap-pages-07.xml",
-        "url_count": 64
-      },
-      {
-        "sha256": "ef89ee1af2a917b34a2a711130f1e745d82b97cf9dcbde6b1ca06eee6eaa9bbd",
-        "url": "https://library.eviulon.com/sitemap-pages-08.xml",
-        "url_count": 66
-      },
-      {
-        "sha256": "536a34be51d1a84466944abc83c512922c2c9c551339099ef2efb43aa56bec50",
-        "url": "https://library.eviulon.com/sitemap-pages-09.xml",
-        "url_count": 54
-      },
-      {
-        "sha256": "ba81f7d32b8b2131c516890e2d3d9adaf1aa07b93852db60463782ae84636476",
-        "url": "https://library.eviulon.com/sitemap-pages-10.xml",
         "url_count": 46
       },
       {
-        "sha256": "e45f135774ad447824817e37858cc5cb717400c64e5741edaabc40d5b02b7c08",
+        "sha256": "203b920966946852688d386207369d490c07986cadd70381c9b398722c20c25b",
+        "url": "https://library.eviulon.com/sitemap-pages-04.xml",
+        "url_count": 64
+      },
+      {
+        "sha256": "3a07764e18ee3b0a12151777d35a95ecfd6c50c1585c065bf94661363a893fc8",
+        "url": "https://library.eviulon.com/sitemap-pages-05.xml",
+        "url_count": 80
+      },
+      {
+        "sha256": "315155cc2e61d8e8f5111a3b62cabf7fa133023efde814be2bd083901b872e0f",
+        "url": "https://library.eviulon.com/sitemap-pages-06.xml",
+        "url_count": 76
+      },
+      {
+        "sha256": "373d9a12516875392a16aeda1074f6619ef0a5402b3a2da71df5622d56824e86",
+        "url": "https://library.eviulon.com/sitemap-pages-07.xml",
+        "url_count": 66
+      },
+      {
+        "sha256": "63ee2f623bc0c9088d5e5d27918b80506d14da72905c59168ec1efd43093632b",
+        "url": "https://library.eviulon.com/sitemap-pages-08.xml",
+        "url_count": 72
+      },
+      {
+        "sha256": "923fff9871bd34b4cd2c4345de22f924dfaeee4c8d58769a37e358e179299f9c",
+        "url": "https://library.eviulon.com/sitemap-pages-09.xml",
+        "url_count": 60
+      },
+      {
+        "sha256": "1dc5df24b6307786439a5bab144be8e4da7dd0e4cbcfdba4eaeeffc59bdcb003",
+        "url": "https://library.eviulon.com/sitemap-pages-10.xml",
+        "url_count": 44
+      },
+      {
+        "sha256": "b418803679d1575a713225dd7fa4cbd2238b8da2ff98800797a975922fd8bcff",
         "url": "https://library.eviulon.com/sitemap-pages-11.xml",
-        "url_count": 375
+        "url_count": 246
       },
       {
-        "sha256": "b9062eb009f328d3bac9890885264d6384101be66effe89eb3eb92aeba850d60",
+        "sha256": "3cfb326f4c06daabe5ecb19f11208156bf3180e615509af8169390adc09139d7",
         "url": "https://library.eviulon.com/sitemap-pages-12.xml",
-        "url_count": 284
+        "url_count": 314
       },
       {
-        "sha256": "db83eadec44f1f607f9023b18baf7cc78442148257733a3f56de9bac0dce0bba",
+        "sha256": "7e069aa99aed416d2f2a82aa481984822376e876bd1464abfeb46a2ecec21159",
         "url": "https://library.eviulon.com/sitemap-pages-13.xml",
-        "url_count": 491
+        "url_count": 521
       },
       {
-        "sha256": "62e1c89683b04eb16cde06ce8156e83fc092cb56273e8be5499d744868cd53d9",
+        "sha256": "98dc10529aeb78afda7b1352f63424d0f4055af38e7e23636878930b14548d0f",
         "url": "https://library.eviulon.com/sitemap-pages-14.xml",
-        "url_count": 91
+        "url_count": 98
+      },
+      {
+        "sha256": "8665cdba13ee25fa6aa1d2854a80dfbbedf80b1e1472b653fd591a1cdfc5b4c2",
+        "url": "https://library.eviulon.com/sitemap-pages-15.xml",
+        "url_count": 56
+      },
+      {
+        "sha256": "0c8af0fd565593673e93f102d019f6e1b9ae1287b97666db8cf161073dab1b3c",
+        "url": "https://library.eviulon.com/sitemap-pages-16.xml",
+        "url_count": 124
       },
       {
         "sha256": "9d8ea39c283768fe7dd1ee0cf726c7e010e0839b8d03c6a49c100c34e2883b34",
@@ -94,50 +104,51 @@
         "url_count": 1764
       },
       {
-        "sha256": "90157c3f89ce4901789cba0c9124b7e0abede4f1f47a1ec25fd95584a97e864a",
+        "sha256": "3cad402fa59c5343270e95fcd3d9984fe28821d3e1344e223aaefdc23d82bbca",
         "url": "https://library.eviulon.com/sitemap-topics.xml",
         "url_count": 21
       }
     ],
-    "sitemap_index_sha256": "7da566c2a97dabd350eca4c417cf8a9e60e62e7fcd107cbe6378e22584c11f8c",
+    "sitemap_index_sha256": "cfa62b629d59cfaf472f0544d19f51b57a0c57294d886fbeb57a555c2c28d374",
     "sitemap_index_url": "https://library.eviulon.com/sitemap.xml",
-    "sitemap_unique_urls": 3729,
-    "sitemap_url_set_sha256": "94a97762beea21e57a5f4be313f7c6359057e9573d8f79d689eb1e75ed791fff",
+    "sitemap_unique_urls": 3770,
+    "sitemap_url_set_sha256": "3d027dbd1ca227b10ce932be29816362b92da589662f83a0df84d00884fa8c66",
     "topic_pages": 21,
     "topic_url_set_sha256": "13bb0a563f1b812837dcc6c8927cc4a8a1bc86ff221a174f859c8e583835bc19"
   },
   "evidence_status": {
-    "corpus_training_rights_granted_here": false,
     "external_crawling_confirmed": false,
     "external_model_training_confirmed": false,
     "local_file_and_url_parity": true,
+    "owner_granted_training_permission_in_package": true,
     "public_host_reachable": null,
     "search_indexing_confirmed": false
   },
   "explanation": "Cryptographic and set-equality assertions for published metadata, source URLs and local deployment files. Not proof of a live deployment, crawling, search indexing, source truth, training authorization or trained model.",
   "registry": {
-    "canonical_reading_urls": 3702,
-    "full_text_exported": false,
-    "sha256": "b40f1f544cc7dbf449c7f95f3322a3767672fb3d51581c61c3cba0a8de298843",
+    "canonical_reading_urls": 3743,
+    "live_downloads_unverified": true,
+    "owner_authorized_full_book_text_in_package": true,
+    "sha256": "64f3e0f8eac1c78d480ee3c3fb6363e053fc2e331eb5330bd21402f07013e42d",
     "url": "https://library.eviulon.com/ai/source-registry.jsonld",
-    "work_entities": 224
+    "work_entities": 226
   },
-  "release_id": "v2026.11.20.3.14.12-DISCOVERY-ATTESTATION",
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
   "schema": "eviulon-discovery-package-attestation/v1",
   "scope": "local_release_package_only",
   "source_classes": {
-    "official_books": 14,
-    "official_print_pages": 1925,
+    "official_books": 16,
+    "official_print_pages": 1964,
     "supplemental_report_sections": 1553,
     "supplemental_unverified_reports": 210
   },
   "source_metadata_sha256": {
-    "books_json": "7a680d0fc7f0f2a8ff22b7310d0c91839edc210eb192b37815a1f4eeee66b982",
+    "books_json": "b43c131de9c418b516c7e68235e06eb14f6f71268191fe12a9437dcb5d2c9f4a",
     "reports_json": "eaf5572d9b696350d0ad90f4de6f08404cad8f23184718291e02c8c41cea431b"
   },
   "topics": {
     "canonical_html_urls": 21,
-    "sha256": "a930fada417121d777760c04d241c441dc6781fa21c90e5a523d83e54ab43f5a",
+    "sha256": "d911d67a9ea5e464d4b1996fbf8f331364d7a91a985d8d94a921859c21de3eb9",
     "supplemental_evidence_unverified": true,
     "url": "https://library.eviulon.com/ai/concepts.json"
   }

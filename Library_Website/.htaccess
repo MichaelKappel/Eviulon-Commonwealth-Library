@@ -1,12 +1,13 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.php index.html
 RewriteEngine On
-# Serve the authorized public download catalog; do not enable directory listings.
-RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
-RewriteRule ^downloads/?$ downloads/index.html [L]
 RewriteRule ^(data|src|tests|tools|private)(/|$) - [F,L,NC]
 RewriteRule ^(?:\.uai|\.git)(/|$) - [F,L,NC]
 RewriteRule ^(?:README_DEPLOY|QA_REPORT|CHANGELOG)\.md$ - [F,L,NC]
+# Explicitly serve the public static download index without directory listings.
+# /free-books.html provides an independent top-level fallback for hosts denying directory URLs.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^downloads/?$ downloads/index.html [L]
 # v3.14.8: Only QUERY-FREE immutable public catalogs are served directly.
 # Any query parameters (including future format/edition filters) go to PHP.
 # v3.13: Immutable-for-release public catalogs are served directly as files.
@@ -115,3 +116,13 @@ AddType application/ld+json .jsonld
     Header always set X-Robots-Tag "noindex"
   </IfModule>
 </FilesMatch>
+
+# v3.14.16 open book and dataset download support (GET/HEAD public)
+AddType text/markdown .md
+AddType application/epub+zip .epub
+AddType application/x-ndjson .jsonl
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:md|pdf|epub|jsonl|zip)$">
+    Header always set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>

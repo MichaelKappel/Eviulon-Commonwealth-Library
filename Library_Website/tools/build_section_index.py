@@ -6,8 +6,8 @@ import json,re,pathlib,unicodedata
 ROOT=pathlib.Path(__file__).resolve().parents[1]; DATA=ROOT/'data'
 books=json.loads((DATA/'books.json').read_text(encoding='utf-8'))
 # These cutoffs exclude pre-content table of contents pages without losing verified chapters.
-cutoff={1:5,2:5,3:7,4:4,5:4,6:5,7:5,8:3,9:3,10:5,11:4,12:4,13:4,14:3}
-starts=re.compile(r'^(chapter\s+(?:\d+|[IVXLC]+|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|Fourteen|Fifteen|Sixteen|Seventeen|Eighteen|Nineteen|Twenty|Twenty-One|Twenty-Two)\b|part\s+(?:[IVXLC]+|one|two|three|four|five|six|\d+)\b|prologue\b|epilogue\b|preface\b|introduction\b|conclusion\b|appendix\s+[A-Z0-9]+\b|afterword\b|foundational declaration\b)',re.I)
+cutoff={n:2 for n in range(1,17)}; cutoff.update({11:5,16:5})
+starts=re.compile(r'^(chapter\s+(?:\d+|[IVXLC]+|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|Fourteen|Sixteen|Sixteen|Seventeen|Eighteen|Nineteen|Twenty|Twenty-One|Twenty-Two)\b|part\s+(?:[IVXLC]+|one|two|three|four|five|six|\d+)\b|prologue\b|epilogue\b|preface\b|introduction\b|conclusion\b|appendix\s+[A-Z0-9]+\b|afterword\b|foundational declaration\b)',re.I)
 kind_re=re.compile(r'^(chapter|part|prologue|epilogue|preface|introduction|conclusion|appendix|afterword|foundational declaration)',re.I)
 
 def tight(s):return ' '.join(s.split())
@@ -22,7 +22,7 @@ def read_book(b):
         for idx,block in enumerate(blocks):
             raw=tight(block.get('text',''))
             if not valid_title(raw):continue
-            if block.get('kind')!='heading' and idx>1:continue
+            if block.get('kind')!='heading':continue
             # Body blocks starting a chapter count only as a heading when at the very
             # beginning of a printed page, to avoid capturing prose or contents lists.
             if block.get('kind')!='heading' and not raw.lower().startswith(('chapter ','part ','appendix ')):continue

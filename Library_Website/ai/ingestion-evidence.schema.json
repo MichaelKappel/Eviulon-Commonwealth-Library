@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "type": "string"
+    },
+    "claim_type": {
+      "enum": [
+        "local_package_verified",
+        "production_http_verified",
+        "authenticated_bot_observed",
+        "indexed_by_provider",
+        "agent_retrieval_observed",
+        "dataset_acceptance_confirmed",
+        "training_confirmed"
+      ]
+    },
+    "event_id": {
+      "minLength": 8,
+      "type": "string"
+    },
+    "evidence_digest_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "evidence_type": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "notes": {
+      "maxLength": 1500,
+      "type": "string"
+    },
+    "observed_at_utc": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "privacy_level": {
+      "enum": [
+        "owner_private",
+        "redacted_public_aggregate"
+      ]
+    },
+    "provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "release_id": {
+      "type": "string"
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "reviewed",
+        "rejected"
+      ]
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "target_url": {
+      "format": "uri",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "claim_type",
+    "observed_at_utc",
+    "actor",
+    "target_url",
+    "evidence_type",
+    "evidence_digest_sha256",
+    "review_status",
+    "privacy_level",
+    "release_id"
+  ],
+  "title": "Eviulon private ingestion evidence event schema v1",
+  "type": "object"
+}

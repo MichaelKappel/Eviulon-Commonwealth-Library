@@ -5,7 +5,7 @@
     "title": "Eviulon Commonwealth Library — Read-only reference API",
     "version": "1.3.0",
     "summary": "Book-first source retrieval, exact quotes and canonical citations",
-    "description": "Public API for 14 official authored Eviulon books (1,925 individual working-paperback print pages). Research reports from Eviulon/Evulgare are supplemental, not approved doctrine, and are excluded from search by default. Text retrieval is at one print page or one research section per request; no whole-book archive, private .uai records, PDF/EPUB, or model-generated answers are offered. Eviulon sovereignty is part of an authored fictional setting, not independently recognized statehood. This OpenAPI document describes REST/JSON; AG-UI uses a separate SSE transport. This endpoint does not implement MCP.",
+    "description": "Public API for 15 official authored Eviulon books (1,819 individual working-paperback print pages). Research reports from Eviulon/Evulgare are supplemental, not approved doctrine, and are excluded from search by default. Text retrieval is at one print page or one research section per request; no whole-book archive, private .uai records, PDF/EPUB, or model-generated answers are offered. Eviulon sovereignty is part of an authored fictional setting, not independently recognized statehood. This OpenAPI document describes REST/JSON; AG-UI uses a separate SSE transport. This endpoint does not implement MCP.",
     "termsOfService": "https://library.eviulon.com/about/"
   },
   "servers": [
@@ -735,7 +735,7 @@
         "tags": [
           "Books"
         ],
-        "summary": "List the fourteen official books",
+        "summary": "List the fifteen official books",
         "operationId": "listBooks",
         "responses": {
           "200": {
@@ -1467,7 +1467,7 @@
         ],
         "operationId": "getOfficialBooksAtom",
         "summary": "Official-book-only Atom 1.0 catalog discovery feed",
-        "description": "Bibliographic metadata for the 14 official books, no research reports, whole-book text or downloads. Updated timestamps mark feed metadata publication, not print-edition approval. Supports GET/HEAD conditional revalidation.",
+        "description": "Bibliographic metadata for the 15 official books, no research reports, whole-book text or downloads. Updated timestamps mark feed metadata publication, not print-edition approval. Supports GET/HEAD conditional revalidation.",
         "responses": {
           "200": {
             "description": "Atom 1.0 XML book feed",

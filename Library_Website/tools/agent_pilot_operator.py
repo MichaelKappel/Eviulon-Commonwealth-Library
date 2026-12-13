@@ -49,7 +49,7 @@ def prompts_only(suite:dict)->str:
       '# External Agent Pilot — Questions Only',
       '',
       '**Public source:** https://library.eviulon.com/for-agents/',
-      '**Primary authority:** the 14 official authored Eviulon books.',
+      '**Primary authority:** the 16 official authored Eviulon books.',
       '**Research:** supplemental, not official doctrine; not included unless the particular question explicitly permits research.',
       '',
       '## Instructions for the tested agent',

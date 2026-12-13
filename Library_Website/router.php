@@ -9,6 +9,15 @@ if (in_array($path, ['/robots.txt','/llms.txt','/ai/knowledge.json','/ai/source-
     || preg_match('#^/sitemap(?:-[A-Za-z0-9-]+)?\.xml$#',$path)) {
     require __DIR__.'/index.php';
 }
+// Local-dev parity for the production /downloads/ static directory index.
+if (in_array($path, ['/downloads','/downloads/'], true)
+    && in_array(strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET'),['GET','HEAD'],true)) {
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: public, max-age=3600');
+    if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET')==='GET')
+        readfile(__DIR__.'/downloads/index.html');
+    exit;
+}
 // 20 lexical topic pages and index are source-rendered prebuilt static HTML.
 if($path==='/topics-cache' || str_starts_with($path,'/topics-cache/')){http_response_code(403);exit('Forbidden');}
 if(in_array(strtoupper($_SERVER['REQUEST_METHOD']??'GET'),['GET','HEAD'],true)

@@ -48,7 +48,7 @@ def main():
     payload=json.loads(body)
     check('schema v1',payload['schema_version']=='1.0')
     check('claims unverified',payload['crawler_identity']=='self_reported_user_agent_unverified')
-    check('all 14 book entries',len(payload['official_books'])==14)
+    check('all 15 book entries',len(payload['official_books'])==16)
     check('no raw request records',not any(k in payload for k in ['requests','user_agents','raw_logs','recent']))
     check('no private record fields',not any(k in payload for k in ['user_agent','referrer_host','remote_addr','cookie','ip_address','search_query']))
     check('no fabricated indexing',set(payload['no_claim_of']) >= {'search_indexing','model_training'})

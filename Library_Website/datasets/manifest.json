@@ -1,0 +1,13 @@
+{
+  "external_training_confirmed": false,
+  "format": "verbatim_utf8_markdown",
+  "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+  "jsonl_sha256": "613b35fc030c48945d340cc0abee2461665f6e78c5ef3b29cd0c83ca19bb0f48",
+  "owner_permission_statement": "/datasets/LICENSE-OPEN-USE.md",
+  "record_count": 16,
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "research_included": false,
+  "rights_basis": "owner requested staging; public rights and retailer review pending",
+  "schema_version": "1.0",
+  "source_class": "official_book"
+}

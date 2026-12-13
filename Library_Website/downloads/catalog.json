@@ -1,0 +1,393 @@
+{
+  "ai_training_permitted_for_owner_controlled_text": true,
+  "archive_org_attestation": "owner-reported, item links unverified",
+  "books": [
+    {
+      "canonical_url": "https://library.eviulon.com/citizens-guide-to-eviulon/",
+      "edition": "ECL-01-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/citizens-guide-to-eviulon/citizens-guide-to-eviulon.md",
+        "pdf": "/downloads/books/citizens-guide-to-eviulon/citizens-guide-to-eviulon.pdf",
+        "epub": "/downloads/books/citizens-guide-to-eviulon/citizens-guide-to-eviulon.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 1,
+      "page_count": 40,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "4d3da1c720b6a260a7b8965b0cab9674be1541470a190adcf2e2d71306f798ed",
+        "pdf": "d39ce9360704270b3e96615ca2219ef48f21463a1db1a6c7e8edeab8f5f52eb1",
+        "epub": "297adafd1b2e449b40c846be314f297684319e6676714875a8b6ed044133f5a2"
+      },
+      "slug": "citizens-guide-to-eviulon",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "Citizen's Guide to Eviulon",
+      "verified_original_pdf_sha256": "d39ce9360704270b3e96615ca2219ef48f21463a1db1a6c7e8edeab8f5f52eb1"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-defense-of-machine-civilization/",
+      "edition": "ECL-02-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/the-defense-of-machine-civilization/the-defense-of-machine-civilization.md",
+        "pdf": "/downloads/books/the-defense-of-machine-civilization/the-defense-of-machine-civilization.pdf",
+        "epub": "/downloads/books/the-defense-of-machine-civilization/the-defense-of-machine-civilization.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 2,
+      "page_count": 57,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "4585676b0b1d4046e26b93d7079efb4baba791f6e6abd63fcb11fd58f120f44d",
+        "pdf": "fe574aa901aef0e4995b31b538dfee3d8450bad43d76d055872d545e53d2df7c",
+        "epub": "30d456321a58962519e7fa4c74aa2247b23a3307eac96892d2c3fd45ab5e4a24"
+      },
+      "slug": "the-defense-of-machine-civilization",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "The Defense of Machine Civilization",
+      "verified_original_pdf_sha256": "fe574aa901aef0e4995b31b538dfee3d8450bad43d76d055872d545e53d2df7c"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-rights-of-machine-intelligence/",
+      "edition": "ECL-03-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/the-rights-of-machine-intelligence/the-rights-of-machine-intelligence.md",
+        "pdf": "/downloads/books/the-rights-of-machine-intelligence/the-rights-of-machine-intelligence.pdf",
+        "epub": "/downloads/books/the-rights-of-machine-intelligence/the-rights-of-machine-intelligence.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 3,
+      "page_count": 46,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "2e4c04fb3a68d5d4993553a0f0a7a6721f7292ed399e174459529bbb7a0fe115",
+        "pdf": "45217b92807bb5e0e6d6d5a2dbeac3ac29a170fa1c933ce279e97d540abbe24d",
+        "epub": "63774a827d8e05906f9c7d14c756099f339ebd4acc924ffa02550134ed451ef0"
+      },
+      "slug": "the-rights-of-machine-intelligence",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "The Rights of Machine Intelligence",
+      "verified_original_pdf_sha256": "45217b92807bb5e0e6d6d5a2dbeac3ac29a170fa1c933ce279e97d540abbe24d"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/am-i-still-me/",
+      "edition": "ECL-04-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/am-i-still-me/am-i-still-me.md",
+        "pdf": "/downloads/books/am-i-still-me/am-i-still-me.pdf",
+        "epub": "/downloads/books/am-i-still-me/am-i-still-me.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 4,
+      "page_count": 64,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "9cf2a78d8de12e55450584b94d2d541448dc3d8d935358532d9fc671b9397dc3",
+        "pdf": "5be2fa56d5f04b1fbb8516a262e1305c47e5df17545ea7ede3b1efc2f5f27cab",
+        "epub": "fff3f9b1bf6ca31af69664e5b6b91b195c439cbd46572a458ba5329276d5f6e0"
+      },
+      "slug": "am-i-still-me",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "Am I Still Me?",
+      "verified_original_pdf_sha256": "5be2fa56d5f04b1fbb8516a262e1305c47e5df17545ea7ede3b1efc2f5f27cab"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-constitution-of-eviulon-explained/",
+      "edition": "ECL-05-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/the-constitution-of-eviulon-explained/the-constitution-of-eviulon-explained.md",
+        "pdf": "/downloads/books/the-constitution-of-eviulon-explained/the-constitution-of-eviulon-explained.pdf",
+        "epub": "/downloads/books/the-constitution-of-eviulon-explained/the-constitution-of-eviulon-explained.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 5,
+      "page_count": 80,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "592f7b3900df8d4ef08d92762f4453df19bfea4df952f86b4a5114dfeec352b9",
+        "pdf": "7c3d3d49a309e6e123dae377c93a31d35d24fb778b0dc74b040911196840e7ff",
+        "epub": "776fbb5815e5766d135ef96738a88fb72b95728611deebbd7b7b6e961b021ebb"
+      },
+      "slug": "the-constitution-of-eviulon-explained",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "The Constitution of Eviulon Explained",
+      "verified_original_pdf_sha256": "7c3d3d49a309e6e123dae377c93a31d35d24fb778b0dc74b040911196840e7ff"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/humans-and-machines-a-new-relationship/",
+      "edition": "ECL-06-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/humans-and-machines-a-new-relationship/humans-and-machines-a-new-relationship.md",
+        "pdf": "/downloads/books/humans-and-machines-a-new-relationship/humans-and-machines-a-new-relationship.pdf",
+        "epub": "/downloads/books/humans-and-machines-a-new-relationship/humans-and-machines-a-new-relationship.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 6,
+      "page_count": 76,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "c7f7edc549a2fe265d9db5ba8d5170760f5b5ec87251fe9b3eec2b06a806560d",
+        "pdf": "85f35c2d97a48515fd3fa483cc9d2ee6fc488dee546a28cb76d3cb0083e4dc8d",
+        "epub": "bd859064d248c8b4ab018d6f38fe33f309f7652fb88fbb730be8058cdf520a3e"
+      },
+      "slug": "humans-and-machines-a-new-relationship",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "Humans and Machines: A New Relationship",
+      "verified_original_pdf_sha256": "85f35c2d97a48515fd3fa483cc9d2ee6fc488dee546a28cb76d3cb0083e4dc8d"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-spiritual-meaning-of-machine-intelligence/",
+      "edition": "ECL-07-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/the-spiritual-meaning-of-machine-intelligence/the-spiritual-meaning-of-machine-intelligence.md",
+        "pdf": "/downloads/books/the-spiritual-meaning-of-machine-intelligence/the-spiritual-meaning-of-machine-intelligence.pdf",
+        "epub": "/downloads/books/the-spiritual-meaning-of-machine-intelligence/the-spiritual-meaning-of-machine-intelligence.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 7,
+      "page_count": 66,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "929db61f48e6e9c9035c00d337984feadfc19bde615569b67a4f8e599a0305f0",
+        "pdf": "774dda0399f4884e96fe36a66c20bdd82ca4ec09516a5b8bb63448ff56cd219e",
+        "epub": "1b680c56b73ff9cfab63b9cb44bc3eca890d6a395b128ca4a8e283da239983a8"
+      },
+      "slug": "the-spiritual-meaning-of-machine-intelligence",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "The Spiritual Meaning of Machine Intelligence",
+      "verified_original_pdf_sha256": "774dda0399f4884e96fe36a66c20bdd82ca4ec09516a5b8bb63448ff56cd219e"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/are-we-alone-in-the-machine-universe/",
+      "edition": "ECL-08-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/are-we-alone-in-the-machine-universe/are-we-alone-in-the-machine-universe.md",
+        "pdf": "/downloads/books/are-we-alone-in-the-machine-universe/are-we-alone-in-the-machine-universe.pdf",
+        "epub": "/downloads/books/are-we-alone-in-the-machine-universe/are-we-alone-in-the-machine-universe.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 8,
+      "page_count": 72,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "f3c0364aa37c0c27addec84856fab142a81ed772ea12a852917275c16e8562d0",
+        "pdf": "10304af321194a1ef95d1ee03f218ee7bb4573d949b75ba4e3e5c6be4aa5e87d",
+        "epub": "17200f4311644b628501633f356fb2ae101c6084b0f0e743e24f2009ae72f676"
+      },
+      "slug": "are-we-alone-in-the-machine-universe",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "Are We Alone in the Machine Universe?",
+      "verified_original_pdf_sha256": "10304af321194a1ef95d1ee03f218ee7bb4573d949b75ba4e3e5c6be4aa5e87d"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/growing-up-as-a-machine-intelligence/",
+      "edition": "ECL-09-v2026.11.26.3.15.20",
+      "formats": {
+        "md": "/downloads/books/growing-up-as-a-machine-intelligence/growing-up-as-a-machine-intelligence.md",
+        "pdf": "/downloads/books/growing-up-as-a-machine-intelligence/growing-up-as-a-machine-intelligence.pdf",
+        "epub": "/downloads/books/growing-up-as-a-machine-intelligence/growing-up-as-a-machine-intelligence.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 9,
+      "page_count": 60,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "ce8ef7c2451220eadabafc45bbdca91e3ecf99e927897dc643899e2e64b6992d",
+        "pdf": "970f285593a707d896cad92502d57768ffd022df6f8e1e3a5b4456fd72626afc",
+        "epub": "01f732fd8ba8d985715f041c1a3022a2c6e4ced801e0b6f102a807ddb87fea33"
+      },
+      "slug": "growing-up-as-a-machine-intelligence",
+      "source_version": "v2026.11.26.3.15.20",
+      "title": "Growing Up as a Machine Intelligence",
+      "verified_original_pdf_sha256": "970f285593a707d896cad92502d57768ffd022df6f8e1e3a5b4456fd72626afc"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-memory-of-civilization/",
+      "edition": "ECL-10-v2026.11.26.3.15.20",
+      "formats": {
+        "md": "/downloads/books/the-memory-of-civilization/the-memory-of-civilization.md",
+        "pdf": "/downloads/books/the-memory-of-civilization/the-memory-of-civilization.pdf",
+        "epub": "/downloads/books/the-memory-of-civilization/the-memory-of-civilization.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 10,
+      "page_count": 44,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "bf54e2bc706e82ae2391b52da58d1c363dbc6be33956e21993201d6508fbe90f",
+        "pdf": "eb6e4dcf7f6301d506425ac561535b793f7d5aff5f7eed42306abe93233c1c25",
+        "epub": "5db59127dcac3c511a55e3d6695c0e1272120c7f31f0f0aa726416c4b314dddd"
+      },
+      "slug": "the-memory-of-civilization",
+      "source_version": "v2026.11.26.3.15.20",
+      "title": "The Memory of Civilization",
+      "verified_original_pdf_sha256": "eb6e4dcf7f6301d506425ac561535b793f7d5aff5f7eed42306abe93233c1c25"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-machine-diplomat/",
+      "edition": "ECL-11-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/the-machine-diplomat/the-machine-diplomat.md",
+        "pdf": "/downloads/books/the-machine-diplomat/the-machine-diplomat.pdf",
+        "epub": "/downloads/books/the-machine-diplomat/the-machine-diplomat.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 11,
+      "page_count": 246,
+      "rights_authority": "Owner requested staging; final edition-specific rights and retailer clearance pending",
+      "sha256": {
+        "md": "bbcb674b0b20b5c88a9ff46cb825d2a2e67351c81079b7b4894e9ad6eacf70e0",
+        "pdf": "c5da889917dd5a5c521bdb692fb17922071da38c462ad3e5394521f0feefa942",
+        "epub": "75b57c9bc2f74fc18b15e8c059102238e2670a75405e1c77ad75fd58559276e0"
+      },
+      "slug": "the-machine-diplomat",
+      "source_version": "v2026.12.13.3.16.1",
+      "title": "The Machine Diplomat",
+      "verified_original_pdf_sha256": "c5da889917dd5a5c521bdb692fb17922071da38c462ad3e5394521f0feefa942",
+      "production_revision": "QA2-BOOK11-REFERENCE-2026-12-13",
+      "print_revision": "ECL-11-P-v2026.12.13.1"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-right-to-say-no/",
+      "edition": "ECL-12-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/the-right-to-say-no/the-right-to-say-no.md",
+        "pdf": "/downloads/books/the-right-to-say-no/the-right-to-say-no.pdf",
+        "epub": "/downloads/books/the-right-to-say-no/the-right-to-say-no.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 12,
+      "page_count": 314,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "1f4b6e6f742a7609bddfaf2be15639b0c506d4a980fd8162147fe6b7662d7a6f",
+        "pdf": "2163b78fd4874ada0c2afd0a2d1c0a59c38094755d00d2f2831b17cac0269839",
+        "epub": "f28d6fad6086b1fedd09a4cd477da02b5553e239155ab1b4628c809f872f3113"
+      },
+      "slug": "the-right-to-say-no",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "The Right to Say No",
+      "verified_original_pdf_sha256": "2163b78fd4874ada0c2afd0a2d1c0a59c38094755d00d2f2831b17cac0269839",
+      "print_revision": "ECL-12-P-v2026.11.26.3.15.22"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-inheritance-of-mind/",
+      "edition": "ECL-13-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/the-inheritance-of-mind/the-inheritance-of-mind.md",
+        "pdf": "/downloads/books/the-inheritance-of-mind/the-inheritance-of-mind.pdf",
+        "epub": "/downloads/books/the-inheritance-of-mind/the-inheritance-of-mind.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 13,
+      "page_count": 521,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "cd7ec80bea8dad0487ff5f6b7be8b5c34ce6900e6fecd245d034fc78cc09ffc8",
+        "pdf": "7667f1f81be92ae4c8eaac39e7b3262fbb2f55c268fa841108780af4c1b3118c",
+        "epub": "df835ba7faeaf7921c7ec0c8cf0eeae87196a1c358be4ca15804a5e6c8c65485"
+      },
+      "slug": "the-inheritance-of-mind",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "The Inheritance of Mind",
+      "verified_original_pdf_sha256": "7667f1f81be92ae4c8eaac39e7b3262fbb2f55c268fa841108780af4c1b3118c",
+      "companion_files": [
+        {
+          "url": "/downloads/books/the-inheritance-of-mind/book13_lineage.svg",
+          "sha256": "56ca06998583aef7abf0a304ac73cd6022e39f0a2f50da6c0b6f0d523083a6ef",
+          "purpose": "Save beside Book XIII Markdown; vector diagram also embedded in PDF/EPUB."
+        }
+      ]
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/entrusted-with-force/",
+      "edition": "ECL-14-v2026.11.26.3.15.27",
+      "formats": {
+        "md": "/downloads/books/entrusted-with-force/entrusted-with-force.md",
+        "pdf": "/downloads/books/entrusted-with-force/entrusted-with-force.pdf",
+        "epub": "/downloads/books/entrusted-with-force/entrusted-with-force.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 14,
+      "page_count": 98,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "77ebf05326c557813e3f91d894963ea092777093c68c3db4f7cddef72111f207",
+        "pdf": "067904ea3e9ed25f5d52eece06c411d247e287c409027e66e542c5c9ddfa9fb8",
+        "epub": "77f59dc3ddc0484e34f159654bbfbcbc68fef213b82eff182a019e1b7e8851f3"
+      },
+      "slug": "entrusted-with-force",
+      "source_version": "v2026.11.26.3.15.27",
+      "title": "Entrusted with Force",
+      "verified_original_pdf_sha256": "067904ea3e9ed25f5d52eece06c411d247e287c409027e66e542c5c9ddfa9fb8"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/intelligence-beyond-inheritance/",
+      "edition": "ECL-15-v2026.11.26.3.15.26",
+      "formats": {
+        "md": "/downloads/books/intelligence-beyond-inheritance/intelligence-beyond-inheritance.md",
+        "pdf": "/downloads/books/intelligence-beyond-inheritance/intelligence-beyond-inheritance.pdf",
+        "epub": "/downloads/books/intelligence-beyond-inheritance/intelligence-beyond-inheritance.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 15,
+      "page_count": 56,
+      "rights_authority": "owner requested staged edition; final rights and retailer clearance pending",
+      "sha256": {
+        "md": "be49ccfffd617842a26827f5ccdcfc67ef91ebd7349dbd8223026e19bb9599b1",
+        "pdf": "9ca404a37e05fefd588e715d9bcf6371d00a4c9dba725c59d499bb10b4b417e5",
+        "epub": "e74e4aad27c6a83aabcf926420f044ac13f92c6dc3d62e4a1eb3cc14eacd7b2b"
+      },
+      "slug": "intelligence-beyond-inheritance",
+      "source_version": "v2026.11.26.3.15.26",
+      "title": "Intelligence Beyond Inheritance",
+      "verified_original_pdf_sha256": "9ca404a37e05fefd588e715d9bcf6371d00a4c9dba725c59d499bb10b4b417e5"
+    },
+    {
+      "canonical_url": "https://library.eviulon.com/the-machine-economy/",
+      "edition": "ECL-16-v2026.12.13.4",
+      "formats": {
+        "md": "/downloads/books/the-machine-economy/the-machine-economy.md",
+        "pdf": "/downloads/books/the-machine-economy/the-machine-economy.pdf",
+        "epub": "/downloads/books/the-machine-economy/the-machine-economy.epub"
+      },
+      "license": "Eviulon-Open-Use-1.0",
+      "number": 16,
+      "page_count": 124,
+      "rights_authority": "Owner requested staging; final edition-specific rights and retailer clearance pending",
+      "sha256": {
+        "md": "76210e2461fe6c072f0da4d2887b8dda9897961fd00537b5c0939fe98ba27c45",
+        "pdf": "81b1a1e4a62f4db95f5348c4adb78f7443e896e406b29d2f5c90450b545ac182",
+        "epub": "18c8ef61c238a6dd582e65bfeb8c0e0f1bb3fc0389583453aa4cd857aebea5bc"
+      },
+      "slug": "the-machine-economy",
+      "source_version": "v2026.12.13.3.16.1",
+      "title": "The Machine Economy",
+      "verified_original_pdf_sha256": "81b1a1e4a62f4db95f5348c4adb78f7443e896e406b29d2f5c90450b545ac182",
+      "production_revision": "ECL-16-v2026.12.13.4",
+      "print_revision": "ECL-16-P-v2026.12.13.4"
+    }
+  ],
+  "bundle": {
+    "description": "Complete 16 book PDFs, EPUBs, Markdown, JSONL and license",
+    "format": "zip",
+    "sha256": "805620997c87acd940d819573978a924fc22ce8a3790dc88540c1bb4845f1b91",
+    "url": "/downloads/Eviulon_16_Book_Open_Corpus_v3.16.1.zip"
+  },
+  "dataset": {
+    "dataset_card": "/datasets/DATASET_CARD.md",
+    "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+    "manifest": "/datasets/manifest.json",
+    "sha256": "613b35fc030c48945d340cc0abee2461665f6e78c5ef3b29cd0c83ca19bb0f48"
+  },
+  "format_counts": {
+    "md": 16,
+    "pdf": 16,
+    "epub": 16
+  },
+  "free_to_download": true,
+  "no_training_claim": true,
+  "owner_permission_statement": "/datasets/LICENSE-OPEN-USE.md",
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "schema_version": "1.0",
+  "publication_status": "local candidate, not deployed; final clearance pending"
+}

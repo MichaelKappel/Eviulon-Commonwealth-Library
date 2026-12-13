@@ -1,3 +1,5 @@
+# Historical recovery record — not the current release QA
+
 # v3.14.4-STATIC-DELIVERY — static file continuity and web-server performance contract
 
 - Retains and revalidates all 241 prebuilt API JSON catalog/toc/report metadata snapshots introduced in v3.13.

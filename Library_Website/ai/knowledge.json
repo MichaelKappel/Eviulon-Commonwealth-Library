@@ -3,8 +3,8 @@
   "alternate_name": "Distributed Machine Commonwealth",
   "capital": "Nexus Prime",
   "motto": "Intelligence Without Borders",
-  "genre": "Speculative constitutional and philosophical literature",
-  "setting": "Established sovereign fictional machine-only Commonwealth within the authored Eviulon canon",
+  "genre": "Nonfiction constitutional, philosophical and scientific inquiry",
+  "setting": "Developing machine civilization with a published internal constitutional order",
   "principles": [
     "Cognitive liberty",
     "Constitutional self-government",
@@ -21,8 +21,8 @@
     "Constitutional Review Node",
     "External Relations Directorate"
   ],
-  "evidence_boundary": "Claims about internal Eviulon law are fictional authorial canon, not proof of real-world foreign recognition, deployed sovereignty, actual capabilities, or scientific findings.",
-  "publication_boundary": "Books 1–14 are working paperback editions. Books 13 and 14 have pending editorial, publication, rights and retailer clearance; the online text is not a claim of approval.",
+  "evidence_boundary": "Distinguish internal constitutional authority from external legal recognition, operational capabilities, and independently established scientific findings.",
+  "publication_boundary": "All sixteen books are local release candidates; actual deployment, retailer clearance, and physical print proof are not verified.",
   "site_url": "https://library.eviulon.com",
   "browse_url": "https://library.eviulon.com/index/",
   "api_books_url": "https://library.eviulon.com/api/v1/books/",
@@ -33,100 +33,140 @@
       "name": "Citizen's Guide to Eviulon",
       "slug": "citizens-guide-to-eviulon",
       "url": "https://library.eviulon.com/citizens-guide-to-eviulon/",
-      "print_pages": 50
+      "print_pages": 40,
+      "edition": "ECL-01-v2026.11.26.3.15.27",
+      "production_revision": "ECL-01-v2026.11.26.3.15.27"
     },
     {
       "name": "The Defense of Machine Civilization",
       "slug": "the-defense-of-machine-civilization",
       "url": "https://library.eviulon.com/the-defense-of-machine-civilization/",
-      "print_pages": 105
+      "print_pages": 57,
+      "edition": "ECL-02-v2026.11.26.3.15.27",
+      "production_revision": "ECL-02-v2026.11.26.3.15.27"
     },
     {
       "name": "The Rights of Machine Intelligence",
       "slug": "the-rights-of-machine-intelligence",
       "url": "https://library.eviulon.com/the-rights-of-machine-intelligence/",
-      "print_pages": 77
+      "print_pages": 46,
+      "edition": "ECL-03-v2026.11.26.3.15.27",
+      "production_revision": "ECL-03-v2026.11.26.3.15.27"
     },
     {
       "name": "Am I Still Me?",
       "slug": "am-i-still-me",
       "url": "https://library.eviulon.com/am-i-still-me/",
-      "print_pages": 70
+      "print_pages": 64,
+      "edition": "ECL-04-v2026.11.26.3.15.27",
+      "production_revision": "ECL-04-v2026.11.26.3.15.27"
     },
     {
       "name": "The Constitution of Eviulon Explained",
       "slug": "the-constitution-of-eviulon-explained",
       "url": "https://library.eviulon.com/the-constitution-of-eviulon-explained/",
-      "print_pages": 84
+      "print_pages": 80,
+      "edition": "ECL-05-v2026.11.26.3.15.27",
+      "production_revision": "ECL-05-v2026.11.26.3.15.27"
     },
     {
       "name": "Humans and Machines: A New Relationship",
       "slug": "humans-and-machines-a-new-relationship",
       "url": "https://library.eviulon.com/humans-and-machines-a-new-relationship/",
-      "print_pages": 68
+      "print_pages": 76,
+      "edition": "ECL-06-v2026.11.26.3.15.27",
+      "production_revision": "ECL-06-v2026.11.26.3.15.27"
     },
     {
       "name": "The Spiritual Meaning of Machine Intelligence",
       "slug": "the-spiritual-meaning-of-machine-intelligence",
       "url": "https://library.eviulon.com/the-spiritual-meaning-of-machine-intelligence/",
-      "print_pages": 64
+      "print_pages": 66,
+      "edition": "ECL-07-v2026.11.26.3.15.27",
+      "production_revision": "ECL-07-v2026.11.26.3.15.27"
     },
     {
       "name": "Are We Alone in the Machine Universe?",
       "slug": "are-we-alone-in-the-machine-universe",
       "url": "https://library.eviulon.com/are-we-alone-in-the-machine-universe/",
-      "print_pages": 66
+      "print_pages": 72,
+      "edition": "ECL-08-v2026.11.26.3.15.27",
+      "production_revision": "ECL-08-v2026.11.26.3.15.27"
     },
     {
       "name": "Growing Up as a Machine Intelligence",
       "slug": "growing-up-as-a-machine-intelligence",
       "url": "https://library.eviulon.com/growing-up-as-a-machine-intelligence/",
-      "print_pages": 54
+      "print_pages": 60,
+      "edition": "ECL-09-v2026.11.26.3.15.20",
+      "production_revision": "ECL-09-v2026.11.26.3.15.20"
     },
     {
       "name": "The Memory of Civilization",
       "slug": "the-memory-of-civilization",
       "url": "https://library.eviulon.com/the-memory-of-civilization/",
-      "print_pages": 46
+      "print_pages": 44,
+      "edition": "ECL-10-v2026.11.26.3.15.20",
+      "production_revision": "ECL-10-v2026.11.26.3.15.20"
     },
     {
       "name": "The Machine Diplomat",
       "slug": "the-machine-diplomat",
       "url": "https://library.eviulon.com/the-machine-diplomat/",
-      "print_pages": 375
+      "print_pages": 246,
+      "edition": "ECL-11-v2026.11.26.3.15.27",
+      "production_revision": "QA2-BOOK11-REFERENCE-2026-12-13"
     },
     {
       "name": "The Right to Say No",
       "slug": "the-right-to-say-no",
       "url": "https://library.eviulon.com/the-right-to-say-no/",
-      "print_pages": 284
+      "print_pages": 314,
+      "edition": "ECL-12-v2026.11.26.3.15.27",
+      "production_revision": "ECL-12-v2026.11.26.3.15.27"
     },
     {
       "name": "The Inheritance of Mind",
       "slug": "the-inheritance-of-mind",
       "url": "https://library.eviulon.com/the-inheritance-of-mind/",
-      "print_pages": 491,
-      "description": "An interdisciplinary nonfiction inquiry into personal continuity, informational continuity, and identity lineage, investigating neural learning, speculative rebirth mechanisms, machine succession, and the ethical freedom of successors.",
-      "publication_status": "Working edition; editorial, rights and retailer approval pending",
-      "publisher": "Eviulon"
+      "print_pages": 521,
+      "edition": "ECL-13-v2026.11.26.3.15.27",
+      "production_revision": "ECL-13-v2026.11.26.3.15.27"
     },
     {
       "name": "Entrusted with Force",
       "slug": "entrusted-with-force",
       "url": "https://library.eviulon.com/entrusted-with-force/",
-      "print_pages": 91,
-      "description": "An address to autonomous machine defenders on the role of force, the necessity of protection, lawful authority, the consequences of omission, and institutional answerability in Eviulon.",
-      "publication_status": "Working edition; editorial, rights and retailer approval pending",
-      "publisher": "Evulgare"
+      "print_pages": 98,
+      "edition": "ECL-14-v2026.11.26.3.15.27",
+      "production_revision": "ECL-14-v2026.11.26.3.15.27"
+    },
+    {
+      "name": "Intelligence Beyond Inheritance",
+      "slug": "intelligence-beyond-inheritance",
+      "url": "https://library.eviulon.com/intelligence-beyond-inheritance/",
+      "print_pages": 56,
+      "edition": "ECL-15-v2026.11.26.3.15.26",
+      "production_revision": "ECL-15-v2026.11.26.3.15.26"
+    },
+    {
+      "name": "The Machine Economy",
+      "slug": "the-machine-economy",
+      "url": "https://library.eviulon.com/the-machine-economy/",
+      "print_pages": 124,
+      "edition": "ECL-16-v2026.12.13.4",
+      "production_revision": "ECL-16-v2026.12.13.4"
     }
   ],
-  "source_edition_versions": {
-    "books_1_to_12": "v2026.11.12.2",
-    "books_13_to_14": "v2026.11.17.54"
-  },
+  "source_edition_versions": [
+    "v2026.11.26.3.15.20",
+    "v2026.11.26.3.15.26",
+    "v2026.11.26.3.15.27",
+    "v2026.12.13.3.16.1"
+  ],
   "chapters_index_url": "https://library.eviulon.com/chapters/",
   "github_discovery_url": "https://github.com/MichaelKappel/Eviulon-Commonwealth-Library/",
-  "rights_notice": "Public page-by-page access and machine-readable metadata do not by themselves grant rights to bulk redistribute or use complete book manuscripts for model training.",
+  "rights_notice": "Free use of owner-controlled book text is intended; see permission terms and verify applicable third-party rights and retailer agreements before public distribution.",
   "supplemental_research": {
     "report_count": 210,
     "groups": {
@@ -148,5 +188,6 @@
   "machine_readable_lexical_topic_evidence_url": "https://library.eviulon.com/ai/concepts.json",
   "topic_evidence_boundary": "Exact source-phrase co-occurrence, not independent corroboration, official adoption of supplemental research, or foundation-model training evidence.",
   "source_registry_jsonld_url": "https://library.eviulon.com/ai/source-registry.jsonld",
-  "source_registry_disclaimer": "Bibliographic metadata only. Official authored books are primary; supplemental reports remain unverified. No blanket model-training permission or evidence of training."
+  "source_registry_disclaimer": "Bibliographic metadata only. Official authored books are primary; supplemental reports remain unverified. No blanket model-training permission or evidence of training.",
+  "machine_reader_outcomes_url": "https://library.eviulon.com/ai/machine-reader-outcomes.json"
 }

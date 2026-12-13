@@ -1,3 +1,5 @@
+# Historical recovery record — not the current release QA
+
 # Recovered release QA — v2026.11.19.3.14.1-RECOVERED
 
 **Actual result: 15/15 full isolated local QA gates PASS** on the reconstructed v3.14.1 runtime source (original v3.14 implementation with harmonized site version metadata). No production LiteSpeed deployment was performed.

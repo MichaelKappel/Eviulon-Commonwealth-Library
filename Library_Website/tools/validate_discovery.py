@@ -48,26 +48,26 @@ def read_url(base,path,method='GET',headers=None,data=None):
 
 def static_checks(root: pathlib.Path,a:Audit):
     books=json.loads((root/'data/books.json').read_text(encoding='utf8'))
-    a.check(len(books)==14 and sum(b['page_count'] for b in books)==1925,'Fourteen authoritative book records / 1,925 print pages')
+    a.check(len(books)==16 and sum(b['page_count'] for b in books)==1964,'Sixteen authoritative book records / 1,964 print pages')
     sections=sum(len(json.loads((root/'data/sections'/f"{b['slug']}.json").read_text())) for b in books)
-    a.check(sections==347,'347 source-derived chapter landmarks')
+    a.check(sections==403,'403 source-derived chapter landmarks')
     feed=ET.parse(root/'feeds/books.atom').getroot()
     entries=feed.findall(f'{ATOM}entry')
     expected=[BASE+'/'+b['slug']+'/' for b in books]
     feed_urls=[e.findtext(f'{ATOM}id') for e in entries]
-    a.check(feed_urls==expected and len(entries)==14, 'Atom contains exactly 14 official books in canonical order')
+    a.check(feed_urls==expected and len(entries)==16, 'Atom contains exactly 16 official books in canonical order')
     a.check(all((e.find(f'{ATOM}category') is not None and e.find(f'{ATOM}category').attrib.get('term')=='official-eviulon-book') for e in entries),'Atom contains no research entries')
     a.check(feed.findtext(f'{ATOM}updated') is not None and all(e.findtext(f'{ATOM}updated') for e in entries),'Atom dates are structurally complete')
     sitemap_index=ET.parse(root/'sitemap.xml').getroot()
     sm=[e.text for e in sitemap_index.findall('.//{*}loc')]
-    a.check(len(sm)==17 and sm[0]==BASE+'/sitemap-books.xml' and sm[-2]==BASE+'/sitemap-research.xml' and sm[-1]==BASE+'/sitemap-topics.xml','Sitemap index lists books, supplemental research, then bounded lexical topics')
+    a.check(len(sm)==19 and sm[0]==BASE+'/sitemap-books.xml' and sm[-2]==BASE+'/sitemap-research.xml' and sm[-1]==BASE+'/sitemap-topics.xml','Sitemap index lists books, supplemental research, then bounded lexical topics')
     all_sitemaps=[];all_urls=[]
     for loc in sm:
         name=loc.rsplit('/',1)[-1]
         if not (root/name).is_file():a.check(False,'Sitemap file exists: '+name);continue
         all_sitemaps.append(name)
         all_urls.extend(x.text for x in ET.parse(root/name).findall('.//{*}loc'))
-    a.check(len(all_urls)==3729 and len(set(all_urls))==3729,'3,729 distinct canonical URLs including 21 source-grounded topic pages')
+    a.check(len(all_urls)==3770 and len(set(all_urls))==3770,'3,770 distinct canonical URLs including 21 source-grounded topic pages')
     a.check(all(x.startswith(BASE+'/') and not ('?' in x or '#' in x) for x in all_urls),'Sitemaps contain only same-origin canonical URLs')
     book_sitemap=[x.text for x in ET.parse(root/'sitemap-books.xml').findall('.//{*}loc')]
     a.check(BASE+'/search/' not in all_urls,'Noindex search interface excluded from sitemap')
@@ -75,8 +75,8 @@ def static_checks(root: pathlib.Path,a:Audit):
     a.check(len([x for x in all_urls if x.startswith(BASE+'/research/')])==1764,'Research directory plus 210 reports and 1,553 sections discoverable')
     a.check((root/'openapi.json').is_file() and (root/'llms.txt').is_file() and (root/'ai/source-registry.jsonld').is_file(),'OpenAPI and agent discovery retained')
     a.check('Disallow: /data/' in (root/'robots.txt').read_text(), 'Robots guidance retained; not used as access control')
-    no_bulk=[x for x in root.rglob('*') if x.is_file() and (x.suffix.lower() in ('.zip','.pdf','.epub','.mobi','.uai') or 'monitor-logs' in x.parts)]
-    a.check(not no_bulk,'No manuscript bulk downloads, private runes, or monitoring logs in release')
+    unsafe_bulk=[x for x in root.rglob('*') if x.is_file() and (x.suffix.lower() in ('.mobi','.uai') or 'monitor-logs' in x.parts or (x.suffix.lower() in ('.zip','.pdf','.epub') and not x.relative_to(root).as_posix().startswith('downloads/')))]
+    a.check(not unsafe_bulk and len(list((root/'downloads/books').rglob('*.pdf')))==16 and len(list((root/'downloads/books').rglob('*.epub')))==16,'Only owner-authorized downloads are public; private runes and monitoring logs remain excluded')
     return books
 
 def test_http(base:str,books:list,a:Audit,full:bool):

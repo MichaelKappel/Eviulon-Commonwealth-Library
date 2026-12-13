@@ -34,10 +34,10 @@ def main():
     fail(lambda:verify_coverage(urls,readings,topics,readings|{BASE+'ghost/' }))
     fail(lambda:verify_coverage(urls,readings,topics|{BASE+'invented/'},readings))
     fail(lambda:verify_coverage([u+'?x=1' if i==0 else u for i,u in enumerate(urls)],readings,topics,readings))
-    assert len(want['discovery']['sitemap_documents'])==17
+    assert len(want['discovery']['sitemap_documents'])==19
     assert len(want['discovery']['other_navigation_pages'])==6
     assert not any(k in json.dumps(want).lower() for k in ('articlebody','downloadurl','bulk_manuscript_dump'))
-    print('DISCOVERY_ATTESTATION_STRUCTURE_PASS 3729 canonical URLs, 3702 reading, 21 topics, 6 navigation, 6 negative mutation tests')
+    print('DISCOVERY_ATTESTATION_STRUCTURE_PASS 3770 canonical URLs, 3743 reading, 21 topics, 6 navigation, 6 negative mutation tests')
     if not a.http:return
     exp=(ROOT/PATH.lstrip('/')).read_bytes(); checks=0
     def check(ok,label):

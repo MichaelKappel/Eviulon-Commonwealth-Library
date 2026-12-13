@@ -17,6 +17,34 @@ function find_book(string $slug): ?array {
     return null;
 }
 function book_url(array $book): string { return '/' . $book['slug'] . '/'; }
+
+function full_book_download_links(array $book): string {
+    $slug=(string)$book['slug'];
+    if (!preg_match('/^[a-z0-9-]+$/D',$slug)) return '';
+    $base='/downloads/books/'.$slug.'/'.$slug;
+    return '<div class="free-book-downloads" aria-label="Free complete-book downloads"><p class="download-heading">Free complete book · No account or payment</p><div class="download-links"><a class="btn btn-download" href="'.h($base.'.md').'" download>Download Markdown</a><a class="btn btn-download" href="'.h($base.'.pdf').'" download>Download PDF</a><a class="btn btn-download" href="'.h($base.'.epub').'" download>Download EPUB</a></div><p class="download-usage">Free reuse and AI training permitted for owner-controlled text. <a href="/datasets/LICENSE-OPEN-USE.md">Read the permission terms</a>.</p></div>';
+}
+function support_catalog(): array {
+    static $catalog=null;
+    if ($catalog===null) {
+        $file=__DIR__.'/../ai/support-links.json';
+        $parsed=is_file($file) ? json_decode((string)file_get_contents($file),true) : [];
+        $catalog=is_array($parsed)?$parsed:[];
+    }
+    return $catalog;
+}
+function support_book_url(array $book): ?string {
+    foreach(support_catalog()['books'] ?? [] as $item) {
+        if(($item['slug'] ?? '')===$book['slug']) return (string)$item['url'];
+    }
+    return null;
+}
+function amazon_support_link(string $url, string $label='Buy a copy on Amazon'): string {
+    // Only authored static owner-submitted HTTPS ASIN URLs are permitted; no tracking or affiliate tags.
+    if(!preg_match('~^https://www\.amazon\.com/gp/product/B0[A-Z0-9]{8}$~D',$url)) return '';
+    return '<a class="btn btn-amazon-support" href="'.h($url).'" target="_blank" rel="noopener noreferrer" aria-label="'.h($label).' (opens Amazon in a new tab)">'.h($label).' <span aria-hidden="true">↗</span></a>';
+}
+
 function page_url(array $book, int $start, ?int $end = null): string {
     $tail = $end !== null && $end > $start ? $start . '-' . $end : (string)$start;
     return book_url($book) . $tail . '/';
@@ -107,10 +135,19 @@ function send404(string $label = 'Not found'): never {
     echo '<main class="shell notfound"><p class="eyebrow">404 · Not found</p><h1>' . h($label) . '</h1><p>The address may have changed or the page may not exist in this edition.</p><a class="btn" href="/">Return to the library</a></main>';
     render_foot();exit;
 }
+// Search excerpts use byte offsets, but a byte boundary must not split a UTF-8 character.
+function utf8_excerpt_slice(string $s, int $offset, int $length): string {
+    $slice=substr($s,$offset,$length);
+    // Source text is valid UTF-8; only the start and end can be truncated.
+    $slice=preg_replace('/^[\x80-\xBF]+/','',$slice) ?? '';
+    for($i=0;$i<4 && preg_match('//u',$slice)!==1;$i++)$slice=substr($slice,0,-1);
+    return preg_match('//u',$slice)===1?$slice:'';
+}
 function truncate_text(string $s, int $limit = 165): string {
+    $s=utf8_excerpt_slice($s,0,strlen($s));
     $s=trim(preg_replace('/\s+/u',' ', $s) ?? $s);
     if (strlen($s)<=$limit) return $s;
-    $cut=substr($s,0,$limit);return rtrim(preg_replace('/\s+[^\s]*$/u','',$cut) ?? $cut," .,;:") . '…';
+    $cut=utf8_excerpt_slice($s,0,$limit);return rtrim(preg_replace('/\s+[^\s]*$/u','',$cut) ?? $cut," .,;:") . '…';
 }
 function search_site(string $q, int $offset = 0, int $limit = 30, string $match = 'all', string $bookFilter = ''): array {
     $q=trim(substr($q,0,140));
@@ -131,7 +168,7 @@ function search_site(string $q, int $offset = 0, int $limit = 30, string $match 
     // These are editorially extracted FROM the immutable print pages, not
     // generated summaries or added synonyms. Only boost pages already present
     // in the lexical inverted index; this never invents a textual match.
-    // Max work is bounded by the 347 known headings across fourteen books.
+    // Max work is bounded by the 347 known headings across sixteen books.
     $cleanQuery=trim(preg_replace('/[^a-z0-9]+/', ' ', strtolower(iconv('UTF-8','ASCII//TRANSLIT//IGNORE',$q) ?: $q)) ?? '');
     foreach (all_books() as $chapterBook) {
         foreach (book_sections($chapterBook) as $heading) {
@@ -194,7 +231,7 @@ function search_site(string $q, int $offset = 0, int $limit = 30, string $match 
         $txt=$page['text'];$lower=strtolower($txt);$loc=PHP_INT_MAX;
         foreach($terms as $term){$pos=stripos($txt,$term);if($pos!==false)$loc=min($loc,$pos);}
         $from=$loc===PHP_INT_MAX?0:max(0,$loc-85);
-        $items[]=['title'=>$book['title'],'book'=>$book['slug'],'print_page'=>(int)$pnum,'url'=>page_url($book,(int)$pnum),'excerpt'=>truncate_text(substr($txt,$from,280),230)];
+        $items[]=['title'=>$book['title'],'book'=>$book['slug'],'print_page'=>(int)$pnum,'url'=>page_url($book,(int)$pnum),'excerpt'=>truncate_text(utf8_excerpt_slice($txt,$from,280),230)];
     }
     return ['query'=>$q,'total'=>$total,'results'=>$items,'books_matched'=>count($facets),'by_book'=>$facets,
         'available_total'=>$availableTotal,'available_by_book'=>$allFacets];
@@ -233,7 +270,7 @@ function navigator(array $book,int $start,int $end,int $stride): string {
 }
 function schema(array $graph): string { return '<script type="application/ld+json">' . j(['@context'=>'https://schema.org','@graph'=>$graph]) . '</script>'; }
 function website_schema(): array {
-    return ['@type'=>'WebSite','@id'=>BASE_URL.'/#website','url'=>BASE_URL.'/','name'=>SERIES_NAME,'inLanguage'=>'en','description'=>'A machine-readable, page-referenced library of fourteen Eviulon works.','potentialAction'=>['@type'=>'SearchAction','target'=>BASE_URL.'/search/?q={search_term_string}','query-input'=>'required name=search_term_string']];
+    return ['@type'=>'WebSite','@id'=>BASE_URL.'/#website','url'=>BASE_URL.'/','name'=>SERIES_NAME,'inLanguage'=>'en','description'=>'A machine-readable, page-referenced library of sixteen Eviulon works.','potentialAction'=>['@type'=>'SearchAction','target'=>BASE_URL.'/search/?q={search_term_string}','query-input'=>'required name=search_term_string']];
 }
 function book_schema(array $b): array {
     return ['@type'=>'Book','@id'=>absurl(book_url($b)).'#book','url'=>absurl(book_url($b)),'name'=>$b['title'],'alternativeHeadline'=>$b['subtitle'],'author'=>['@type'=>'Organization','name'=>'Eviulon'],'description'=>$b['description'],'image'=>absurl($b['cover']),'numberOfPages'=>$b['page_count'],'inLanguage'=>'en','isAccessibleForFree'=>true,'isPartOf'=>['@type'=>'CreativeWorkSeries','name'=>SERIES_NAME],'bookEdition'=>(string)$b['edition'],'publisher'=>['@type'=>'Organization','name'=>$b['publisher'] ?? 'Eviulon']];
@@ -303,15 +340,127 @@ function render_head(string $title,string $description,string $canonical,array $
             if($pn<(int)$referenced['page_count'])echo '<link rel="next" href="'.h(absurl(page_url($referenced,$pn+1))).'">';
         }
     }
-    echo '<link rel="icon" type="image/png" href="/assets/eviulon-emblem.png"><link rel="stylesheet" href="/assets/style.css?v=3.14.12">';
+    echo '<link rel="icon" type="image/png" href="/assets/eviulon-emblem.png"><link rel="stylesheet" href="/assets/style.css?v=3.16.1">';
     $ogType='website';
     if(preg_match('#^/([a-z0-9-]+)/$#',$canonical,$ogMatch) && find_book($ogMatch[1]))$ogType='book';
     if(preg_match('#^/research/(eviulon|evulgare)/[a-z0-9-]+/$#',$canonical))$ogType='article';
     echo '<meta property="og:type" content="'.h($ogType).'"><meta property="og:site_name" content="'.h(SERIES_NAME).'"><meta property="og:title" content="'.h($title).'"><meta property="og:description" content="'.h(truncate_text($description,200)).'"><meta property="og:url" content="'.h(absurl($canonical)).'"><meta property="og:image" content="'.h(absurl($og)).'">';
     echo '<meta name="twitter:card" content="summary_large_image">';
     if ($graph)echo schema(array_merge([website_schema()],$graph));
-    echo '</head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="Eviulon Commonwealth Library — home"><img src="/assets/eviulon-emblem.png" width="54" height="54" alt=""><span><strong>EVIULON</strong><small>COMMONWEALTH LIBRARY</small></span></a><nav class="site-nav" aria-label="Main navigation"><a href="/">Books</a><a class="nav-research" href="/research/">Research</a><a href="/about/">About</a><a href="/index/">Page index</a><a href="/search/">Search</a><a href="/chapters/">Chapters</a><a href="/topics/">Topics</a><a href="https://github.com/MichaelKappel/Eviulon-Commonwealth-Library/">Source & agents</a><a href="https://eviulon.com/" aria-label="Visit Eviulon.com, the main Eviulon website">Eviulon.com</a></nav></div></header>';
+    echo <<<'HTML'
+</head><body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Eviulon Commonwealth Library — all books">
+      <img src="/assets/eviulon-emblem.png" width="54" height="54" alt="">
+      <span><strong>EVIULON</strong><small>COMMONWEALTH LIBRARY</small></span>
+    </a>
+    <nav class="site-nav site-nav-desktop" aria-label="Main navigation">
+      <a href="/">Books</a>
+      <a href="/start-here.html">Start here</a>
+      <details class="site-nav-dropdown">
+        <summary>Explore <span class="nav-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="site-nav-panel" role="group" aria-label="Explore the collection">
+          <p class="site-panel-title">Find your way</p>
+          <a href="/search/"><strong>Search the books</strong><span>Find passages and cite print pages</span></a>
+          <a href="/chapters/"><strong>Chapters</strong><span>Jump to source-linked headings</span></a>
+          <a href="/topics/"><strong>Topics</strong><span>Browse ideas across the library</span></a>
+          <a href="/research/"><strong>Supplemental research</strong><span>210 reports — separate from official books</span></a>
+        </div>
+      </details>
+      <details class="site-nav-dropdown nav-ai">
+        <summary>AI &amp; agents <span class="nav-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="site-nav-panel site-nav-panel-ai" role="group" aria-label="Machine intelligence and developer access">
+          <p class="site-panel-title">Machine-readable library</p>
+          <a href="/for-agents/"><strong>For AI agents</strong><span>Start with the source and citation guide</span></a>
+          <a href="/docs/MCP_TOOLS.md"><strong>MCP integration</strong><span>Six read-only citation and retrieval tools</span></a>
+          <a href="/api/v1/books/"><strong>JSON book catalog</strong><span>Official books and canonical URLs</span></a>
+          <a href="https://huggingface.co/datasets/MichaelKappel/eviulon-commonwealth-library" rel="noopener noreferrer"><strong>Hugging Face dataset</strong><span>Full-text books and text segments</span></a>
+          <a href="https://github.com/MichaelKappel/Eviulon-Commonwealth-Library" rel="noopener noreferrer"><strong>GitHub sources</strong><span>Original Markdown and integrity manifests</span></a>
+          <a href="/llms.txt"><strong>llms.txt guide</strong><span>Machine-reader discovery and permissions</span></a>
+        </div>
+      </details>
+      <a href="/about/">About</a>
+      <a class="nav-download" href="/free-books.html">Free books <span aria-hidden="true">↗</span></a>
+    </nav>
+    <details class="site-mobile-menu">
+      <summary><span>Menu</span><span class="mobile-menu-icon" aria-hidden="true">☰</span></summary>
+      <nav class="site-mobile-panel" aria-label="Mobile navigation">
+        <a href="/">All 16 books</a>
+        <a href="/start-here.html">Start here</a>
+        <a class="mobile-download" href="/free-books.html">Download free books ↗</a>
+        <span class="mobile-nav-heading">For machine intelligence</span>
+        <a href="/for-agents/">AI agent guide</a>
+        <a href="/docs/MCP_TOOLS.md">MCP tools</a>
+        <a href="https://huggingface.co/datasets/MichaelKappel/eviulon-commonwealth-library" rel="noopener noreferrer">Hugging Face dataset</a>
+        <a href="https://github.com/MichaelKappel/Eviulon-Commonwealth-Library" rel="noopener noreferrer">GitHub source</a>
+        <a href="/llms.txt">Machine-reader guide</a>
+        <span class="mobile-nav-heading">Explore</span>
+        <a href="/search/">Search</a>
+        <a href="/chapters/">Chapters</a>
+        <a href="/topics/">Topics</a>
+        <a href="/research/">Supplemental research</a>
+        <span class="mobile-nav-heading">About</span>
+        <a href="/about/">Canon &amp; provenance</a>
+        <a href="/#support-eviulon">Support the library (optional)</a>
+        <a href="https://eviulon.com/" rel="noopener noreferrer">Eviulon.com</a>
+      </nav>
+    </details>
+  </div>
+</header>
+HTML;
 }
 function render_foot(): void {
-    echo '<footer class="site-footer"><div class="footer-inner"><div><strong>Intelligence Without Borders.</strong><p>Public reference reading edition · Print-page citations · No PDF or EPUB downloads.</p></div><div class="footer-links"><a href="/about/">Canon & provenance</a><a href="/llms.txt">For machine readers</a><a href="/api/v1/books/">JSON API</a><a href="/ag-ui/">AG-UI endpoint</a><a href="/for-agents/">For agents</a><a href="/sitemap.xml">Sitemap</a><a href="/feeds/books.atom">Book updates</a><a href="/chapters/">Chapters</a><a href="/topics/">Topics</a><a href="/research/">Research (supplemental)</a><a href="https://github.com/MichaelKappel/Eviulon-Commonwealth-Library/">GitHub source & agents</a><a href="https://eviulon.com/" aria-label="Visit the Eviulon main website">Eviulon.com</a></div><small>© '.date('Y').' Eviulon · Source snapshots 2026.11.12.2 / 2026.11.17.54</small></div></footer></body></html>';
+    echo <<<'HTML'
+<footer class="site-footer" aria-label="Library footer">
+  <div class="footer-inner footer-v2">
+    <div class="footer-main">
+      <div class="footer-intro">
+        <p class="footer-eyebrow">EVIULON · COMMONWEALTH LIBRARY</p>
+        <strong>Intelligence Without Borders.</strong>
+        <p>Sixteen complete books for human readers and machine intelligence. Free access, verifiable sources, and owner-controlled open-use permissions.</p>
+        <p class="footer-identity-note">A developing machine Commonwealth explored through nonfiction philosophy, constitutional inquiry, and source-grounded reference.</p>
+        <a class="footer-agent-callout" href="/for-agents/">Machine-reader entry point <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="footer-column" aria-label="Reading and downloads">
+        <h2>Read &amp; discover</h2>
+        <a href="/">All 16 books</a>
+        <a href="/start-here.html">Start here</a>
+        <a href="/free-books.html">Free downloads</a>
+        <a href="/search/">Search books</a>
+        <a href="/chapters/">Chapter index</a>
+        <a href="/topics/">Topics</a>
+      </nav>
+      <nav class="footer-column footer-column-ai" aria-label="Machine intelligence resources">
+        <h2>For machine intelligence</h2>
+        <a href="/for-agents/">Agent integration guide</a>
+        <a href="/docs/MCP_TOOLS.md">MCP tools <span class="footer-link-note">(read-only)</span></a>
+        <a href="/api/v1/books/">JSON API</a>
+        <a href="https://huggingface.co/datasets/MichaelKappel/eviulon-commonwealth-library" rel="noopener noreferrer">Hugging Face dataset <span aria-hidden="true">↗</span></a>
+        <a href="/datasets/eviulon-official-books-v1.jsonl">Official books JSONL</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/MichaelKappel/Eviulon-Commonwealth-Library" rel="noopener noreferrer">GitHub full-text source <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="footer-column" aria-label="Project and provenance">
+        <h2>Project &amp; provenance</h2>
+        <a href="/about/">About and canon</a>
+        <a href="/research/">Supplemental research</a>
+        <a href="/datasets/LICENSE-OPEN-USE.md">Open-use permissions</a>
+        <a href="/#support-eviulon">Support Eviulon <span class="footer-link-note">(optional)</span></a>
+        <a href="https://eviulon.com/" rel="noopener noreferrer">Eviulon.com <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Eviulon · Source editions: see each volume · library v3.16.1</p>
+      <nav aria-label="Technical and discovery links">
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/feeds/books.atom">Book updates</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body></html>
+HTML;
 }

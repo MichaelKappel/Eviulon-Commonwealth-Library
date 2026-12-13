@@ -1,0 +1,61 @@
+{
+  "archive_publication": {
+    "platform": "Internet Archive",
+    "rights_mark_claim": "Public Domain Mark 1.0 reported by owner",
+    "rights_mark_is_license": false,
+    "url_verification": "item_identifiers_not_supplied_or_independently_verified",
+    "works_reported_to_be_published": 14
+  },
+  "books": [
+    {
+      "asin": "B0HPPZKZNY",
+      "link_source": "provided_by_project_owner_in_chat",
+      "retailer_listing_independently_verified": false,
+      "slug": "citizens-guide-to-eviulon",
+      "title": "Citizen's Guide to Eviulon",
+      "url": "https://www.amazon.com/gp/product/B0HPPZKZNY"
+    },
+    {
+      "asin": "B0HPRPN6FK",
+      "link_source": "provided_by_project_owner_in_chat",
+      "retailer_listing_independently_verified": false,
+      "slug": "the-defense-of-machine-civilization",
+      "title": "The Defense of Machine Civilization",
+      "url": "https://www.amazon.com/gp/product/B0HPRPN6FK"
+    },
+    {
+      "asin": "B0HQ29QNJ6",
+      "link_source": "provided_by_project_owner_in_chat",
+      "retailer_listing_independently_verified": false,
+      "slug": "the-rights-of-machine-intelligence",
+      "title": "The Rights of Machine Intelligence",
+      "url": "https://www.amazon.com/gp/product/B0HQ29QNJ6"
+    },
+    {
+      "asin": "B0HQY1RFTJ",
+      "link_source": "provided_by_project_owner_in_chat",
+      "retailer_listing_independently_verified": false,
+      "slug": "am-i-still-me",
+      "title": "Am I Still Me?",
+      "url": "https://www.amazon.com/gp/product/B0HQY1RFTJ"
+    }
+  ],
+  "collection": {
+    "asin": "B0HRDSDFJZ",
+    "covers_books": "1–10",
+    "link_source": "provided_by_project_owner_in_chat",
+    "retailer_listing_independently_verified": false,
+    "title": "The Eviulon Commonwealth Library: The Complete Ten-Book Collection",
+    "url": "https://www.amazon.com/gp/product/B0HRDSDFJZ"
+  },
+  "kind": "eviulon_voluntary_purchase_support_links",
+  "prices_or_availability_verified": false,
+  "public_reading_remains_free": true,
+  "purchase_required_for_access": false,
+  "release_id": "v2026.11.20.3.14.16-OPEN-BOOKS-AMAZON-SUPPORT",
+  "rights_and_training": {
+    "retailer_exclusivity_independently_verified": false,
+    "training_license_automatically_granted_by_public_domain_mark": false
+  },
+  "schema_version": "1.0"
+}

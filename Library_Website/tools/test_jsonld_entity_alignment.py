@@ -36,7 +36,7 @@ def parse(html:bytes):
 def expected():
     registry=json.loads((ROOT/REGISTRY.lstrip('/')).read_text())
     graph=registry['@graph'];works=[n for n in graph if n.get('@type') in ('Book','Report')]
-    assert len(works)==224
+    assert len(works)==226
     by_url={}
     for w in works:
         assert w['url'] not in by_url,'duplicate work URL'
@@ -44,8 +44,8 @@ def expected():
         for part in w['hasPart']:
             assert part['url'] not in by_url,'duplicate source part URL'
             by_url[part['url']]=(part['@id'],part['@type'],w['@id'])
-    assert len(by_url)==3702
-    assert sum(v[1]=='Book' for v in by_url.values())==14
+    assert len(by_url)==3743
+    assert sum(v[1]=='Book' for v in by_url.values())==16
     assert sum(v[1]=='Report' for v in by_url.values())==210
     return by_url
 
@@ -72,7 +72,7 @@ def validate_page(url:str,html:bytes,expected_id:str,typ:str,parent:str|None):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--http',default=None);a=p.parse_args()
-    by_url=expected();mapping=routes();assert len(mapping)==3702
+    by_url=expected();mapping=routes();assert len(mapping)==3743
     assert set(by_url)=={BASE+route for route in mapping}
     count=0;byte_count=0
     for route,relative in mapping.items():
@@ -81,7 +81,7 @@ def main():
         body=f.read_bytes();eid,typ,parent=by_url[BASE+route]
         count+=validate_page(BASE+route,body,eid,typ,parent)
         byte_count+=len(body)
-    print('JSONLD_IDENTITY_CROSSGRAPH_PASS',count,'canonical HTML pages; 14 books 210 reports 3478 page/sections; html_bytes',byte_count,flush=True)
+    print('JSONLD_IDENTITY_CROSSGRAPH_PASS',count,'canonical HTML pages; 16 books 210 reports 3517 page/sections; html_bytes',byte_count,flush=True)
     if a.http:
         samples=[]
         for label in ('Book','Report'):

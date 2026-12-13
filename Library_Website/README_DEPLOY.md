@@ -1,3 +1,35 @@
+# Current deployment candidate: v2026.12.13.3.16.1
+
+Use the contents of the ROOT_DEPLOY ZIP at the document root, including hidden files. Replace the previous site tree after backup; do not merge stale page JSON, cache directories, or old corpus ZIPs. Confirm owner clearance and inspect RELEASE_CONTROL in the private master before go-live. Instructions below include inherited historical context.
+
+# v2026.11.20.3.14.16-OPEN-BOOKS-AMAZON-SUPPORT — locally staged, NOT live deployed
+
+Deploy SITE_ROOT only, not PRIVATE_SOURCE. Free original books at `/downloads/books/`, dataset at `/datasets/`, catalog at `/downloads/catalog.json`. Website metadata does not prove production URL reachability. If Amazon KDP Select is active, verify/exclude conflicting digital editions before deployment. The five optional retailer links are owner-supplied, not independently confirmed.
+
+# v3.14.16 — Amazon Support Links (NOT DEPLOYED)
+
+Four official books have optional purchase links and a separate ten-book collection support card. These retailer links are publisher-provided and not independent inventory guarantees. Free page-by-page reading remains unchanged. Archive.org PDM status is owner-reported pending item URL verification; no new training license.
+
+# v3.14.15 — Open Corpus Staging (NOT DEPLOYED)
+
+Release `v2026.11.20.3.14.15-OPEN-CORPUS-STAGING`. Website root includes public metadata and the existing reading pages only; the private-master archive separately holds an **unpublished** exact-text full-book export candidate. Never upload the private master or promote the pending full-text staging folder to a public web root. After work-specific rights and contract checks, a distinct authorized release may offer MD/PDF/EPUB downloads and JSONL datasets.
+
+# v3.14.14 — AI Ingestion Readiness (local package, NOT deployed)
+
+Release `v2026.11.20.3.14.14-AI-INGESTION-READINESS`. Back up the site; deploy ONLY the ROOT_DEPLOY package after owner authorization, preserving `.htaccess`, and verify actual live host via the rights-constrained read-only runbook `docs/CRAWLER_AND_HOST_VERIFICATION.md`. Do not publish private master or full-text site root in GitHub. Search Console/Bing credentials and training rights must be approved separately. The stylesheet cache-busting query for this release is `?v=3.14.14`; the `?v=3.14.13` note below is retained for historical reference.
+
+---
+
+# v3.14.13 — readable Topics directory (staging release, not deployed)
+
+**Release ID:** `v2026.11.20.3.14.13-TOPICS-READABILITY`. Responsive 1–4-column topic cards replace the accidentally reused 56-pixel print-page tile grid on `/topics/`. All 20 topic links, evidence URLs, exact-match policy, and official-versus-unverified counts are preserved. The PHP renderer, 21 prebuilt topic pages, and 3,702 canonical reading snapshots were rebuilt. See `docs/TOPICS_READABILITY_v3.14.13.md`.
+
+**Verified locally:** 15/15 QA stages, 681 topic HTTP checks, 98,315 metadata assertions, unchanged 5,105 source records, clean static-delivery inventory (7,485 resources), and no horizontal overflow at widths 320, 390, 768, 1,024, and 1,365 pixels. This **does not** imply that the public production host has been updated.
+
+**Deploy only the ROOT_DEPLOY ZIP** into a backed-up website document root, preserving `.htaccess` files and excluding all `PRIVATE_MASTER` content from hosting/GitHub. Purge any production CSS cache; the stylesheet query key is `?v=3.14.13`. On the live host, verify desktop/mobile `/topics/`, all 20 cards, topic detail pages, canonical URLs, keyboard focus, evidence provenance labels, LiteSpeed routing/security, and rollback behavior. See `RELEASE_MANIFEST.json` and `RELEASE_SYNC.json` for exact release bounds.
+
+---
+
 ## v3.14.9 — source-grounded lexical topic navigation
 
 20 exact phrase topics; 21 canonical static topic pages, bounded source-verified evidence, sitemap and machine-readable `/ai/concepts.json`. Book-primary and explicitly unverified supplemental research. Query-bearing requests use PHP. See docs/SOURCE_GROUNDED_LEXICAL_TOPICS.md. Final local QA PASS: 15/15 stages; 98,315 semantic assertions; 4,287 Apache static checks; 711 Apache canonical HTML checks; 702 Apache topic checks. Still NOT live deployed.
@@ -302,3 +334,5 @@ See `docs/EVIDENCE_BUNDLE_API.md`, `docs/AGENT_PILOT_OPERATIONS.md`, `docs/AGENT
 
 ### v3.14.12 discovery attestation
 After deployment, check `/ai/discovery-attestation.json` and run `python3 tools/audit_live_discovery.py --base-url https://library.eviulon.com`. This is an HTTP deployment verification only, not an indexing or training claim.
+
+Note: local package presence does not establish public availability. Production operators should verify live files and resolve KDP Select exclusivity before activation.

@@ -24,7 +24,7 @@ def run(url):
         except urllib.error.HTTPError as e:return e.code==expect
         return False
     catalog=get('/api/v1/')
-    ok('Book-first catalog policy',catalog.get('search_default_scope')==['books'] and catalog.get('bulk_downloads') is False)
+    ok('Book-first catalog policy',catalog.get('search_default_scope')==['books'] and catalog.get('bulk_downloads') is True)
     ok('No unsupported MCP claims', 'openapi' in catalog['endpoints'] and 'ag_ui' in catalog['endpoints'])
     spec=get('/openapi.json');ok('OpenAPI 3.1 specification',str(spec.get('openapi','')).startswith('3.1.'))
     required={'/api/v1/','/api/v1/books/','/api/v1/books/{slug}/toc/','/api/v1/books/{slug}/citations/{page}/','/api/v1/search/','/api/v1/research/{group}/{slug}/parts/{section}/citation/'}
@@ -33,7 +33,7 @@ def run(url):
     html=h_body.decode('utf-8')
     ok('For-agents guide and primary-source message',h_status==200 and 'official Eviulon books' in html and '/openapi.json' in html and 'supplemental' in html)
     r_status,r_headers,root_html=req('/');text=root_html.decode('utf8')
-    ok('Books still dominate homepage',r_status==200 and 'Explore all 14 books' in text and '/for-agents/' in text)
+    ok('Books still dominate homepage',r_status==200 and 'Explore all 16 books' in text and '/for-agents/' in text)
     search_html=req('/search/')[2].decode('utf8')
     ok('Books checkbox checked by default',bool(re.search(r'name="scope\[\]" value="books" checked',search_html)))
     ok('Research unchecked by default',bool(re.search(r'name="scope\[\]" value="research"(?! checked)',search_html)))
@@ -58,7 +58,7 @@ def run(url):
     ok('Report citation is explicitly supplemental',rc['official'] is False and rc['report_id']==rid and rc['section']==1 and rc['source_sha256']==report['source_sha256'] and rc['disclaimer'])
     rp=get('/api/v1/research/'+rid+'/parts/1/')
     ok('Report citation matches section',rc['canonical_url']==rp['canonical_url'])
-    ok('Invalid book citation 404',error('/api/v1/books/the-inheritance-of-mind/citations/492/',404))
+    ok('Invalid book citation 404',error('/api/v1/books/the-inheritance-of-mind/citations/'+str(cite['print_pages']+1)+'/',404))
     ok('Invalid report citation 404',error('/api/v1/research/'+rid+'/parts/999999/citation/',404))
     ok('Read-only API disallows POST',error('/api/v1/search/?q=test',405,'POST',b'{}'))
     ok('Private data blocked',error('/data/books.json',403) and error('/src/bootstrap.php',403))

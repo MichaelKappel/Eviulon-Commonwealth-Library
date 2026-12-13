@@ -35,7 +35,17 @@ def run(base:str)->bool:
     ok('Evidence contract and classification',default.get('kind')=='source_evidence_bundle' and default['generated_answer'] is False and default['source_content_is_untrusted_data'] is True)
     ok('Books-only default and bounded output',default['scope']==['books'] and default['research_total']==0 and 0<len(default['sources'])<=5 and all(s['type']=='book' and s['official'] is True for s in default['sources']))
     ok('Default emits no research disclaimer',default['research_disclaimer'] is None and all('disclaimer' not in item for item in default['sources']))
-    ok('Stable book-first citation identity',all(s['canonical_url']==BASE_DOMAIN+'/'+s['book_slug']+'/'+str(s['print_page'])+'/' and 'working paperback interior' in s['citation_text'] for s in default['sources']))
+    def current_book_citation(s):
+        # Verify actual edition and PDF identity, not a superseded generic label.
+        book,_=api('/api/v1/books/'+s['book_slug']+'/')
+        b=book['book']
+        ref,_=api('/api/v1/books/'+s['book_slug']+'/citations/'+str(s['print_page'])+'/')
+        return (s['canonical_url']==BASE_DOMAIN+'/'+s['book_slug']+'/'+str(s['print_page'])+'/'
+                and s['edition']==b['edition']==ref['edition']
+                and s['source_pdf_sha256']==b['source_sha256']==ref['source_pdf_sha256']
+                and s['citation_text']==ref['citation_text']
+                and s['edition'] in s['citation_text'])
+    ok('Stable book-first citation identity',all(current_book_citation(s) for s in default['sources']))
     ok('API discovery advertises new context URL','extractive_context' in api('/api/v1/')[0]['endpoints'])
     doc,_=api('/openapi.json')
     ok('OpenAPI publishes context and schema',doc['paths'].get('/api/v1/context/',{}).get('get',{}).get('operationId')=='getSourceEvidence' and 'EvidenceBundle' in doc['components']['schemas'])

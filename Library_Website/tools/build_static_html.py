@@ -25,7 +25,7 @@ def routes():
         base=f'/research/{group}/{slug}/'; target=f'research/{group}/{slug}'
         out[base]=target+'/landing.html'
         for n in range(1,r['parts']+1):out[f'{base}{n}/']=f'{target}/{n}.html'
-    assert len(out)==3702,(len(out),sum(b['page_count'] for b in books),sum(r['parts'] for r in research))
+    assert len(out)==3743,(len(out),sum(b['page_count'] for b in books),sum(r['parts'] for r in research))
     return dict(sorted(out.items()))
 def dependencies():
     """Hash every input influencing rendered HTML, not output or runtime logs."""
@@ -129,7 +129,7 @@ def build():
     if len(records)!=len(out):raise ValueError('Incomplete static reading HTML corpus')
     result={'release_id':(ROOT/'RELEASE_ID.txt').read_text().strip(),
        'kind':'source_rendered_canonical_html_snapshot_manifest','total':len(records),
-       'counts':{'official_book_html':1939,'supplemental_research_html':1763},
+       'counts':{'official_book_html':1980,'supplemental_research_html':1763},
        'dependency_sha256':start_digest,
        'cache_integrity':{'reuse_requires_dependency_sha256_and_per_snapshot_sha256':True,
                           'interrupted_builds_resume_from_verified_checkpoint':True,
@@ -147,7 +147,7 @@ def check():
     if CHECKPOINT.exists():raise ValueError('Interrupted HTML render checkpoint remains; finish --write before release')
     m=json.loads(MANIFEST.read_text());expected=routes()
     if m['release_id']!=(ROOT/'RELEASE_ID.txt').read_text().strip():raise ValueError('Stale release id')
-    if m['total']!=3702 or len(m['snapshots'])!=3702:raise ValueError('Wrong snapshot count')
+    if m['total']!=3743 or len(m['snapshots'])!=3743:raise ValueError('Wrong snapshot count')
     if m['dependency_sha256']!=dependencies():raise ValueError('Source/runtime changed since rendering; rebuild static HTML')
     if not m.get('cache_integrity',{}).get('reuse_requires_dependency_sha256_and_per_snapshot_sha256'):
         raise ValueError('Missing content-hash-based build safety record')
@@ -158,14 +158,14 @@ def check():
         seen.add(url); data=p.read_bytes()
         if row['sha256']!=sha(data) or row['bytes']!=len(data):raise ValueError('Hash/size mismatch for '+url)
         kinds[row['kind']]=kinds.get(row['kind'],0)+1
-    if kinds!={'official_book_html':1939,'supplemental_research_html':1763}:raise ValueError(str(kinds))
+    if kinds!={'official_book_html':1980,'supplemental_research_html':1763}:raise ValueError(str(kinds))
     # Deterministic spread across every book and both research collections.
     urls=sorted(expected); samples=urls[::max(1,len(urls)//35)]
     book_pages=[u for u in urls if u.startswith('/citizens-guide-to-eviulon/')];samples+=book_pages[:2]
-    samples+=['/the-inheritance-of-mind/491/','/entrusted-with-force/91/']
+    samples+=['/the-inheritance-of-mind/521/','/intelligence-beyond-inheritance/56/']
     for url in sorted(set(samples)):
         if sha(render(url))!=sha((CACHE/expected[url]).read_bytes()):raise ValueError('Dynamic rendering mismatch '+url)
-    print('PASS: 3702 immutable source-grounded canonical HTML snapshots; 1939 book and 1763 research; dynamic parity samples',len(set(samples)))
+    print('PASS: 3743 immutable source-grounded canonical HTML snapshots; 1980 book and 1763 research; dynamic parity samples',len(set(samples)))
 if __name__=='__main__':
     p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument('--write',action='store_true');g.add_argument('--check',action='store_true');args=p.parse_args()
     if args.write:

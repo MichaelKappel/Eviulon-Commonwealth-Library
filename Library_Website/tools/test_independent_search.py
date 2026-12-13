@@ -55,7 +55,7 @@ def run(base):
     check('All indexed result totals are represented', bk['total']==bk['book_total']+bk['research_total'])
     check('Page statistics are full-query totals not current page counts',f'{bk["book_total"]:,}' in both and f'{bk["research_total"]:,}' in both)
     bybook=bk['breakdown']['by_book']; bygroup=bk['breakdown']['by_research_collection'];
-    check('Official book facet sums exactly',sum(x['pages'] for x in bybook)==bk['book_total'] and bk['breakdown']['books_matched']==len(bybook)<=14)
+    check('Official book facet sums exactly',sum(x['pages'] for x in bybook)==bk['book_total'] and bk['breakdown']['books_matched']==len(bybook)<=15)
     check('Research collection facets sum exactly',sum(bygroup.values())==bk['research_total'] and set(bygroup)=={'Eviulon','Evulgare'})
     check('Research unique reports and top report excerpt are coherent',0<bk['breakdown']['reports_matched']<=210 and all(x['sections']>0 and x['report_id'].startswith(('eviulon/','evulgare/')) for x in bk['breakdown']['top_research_reports']))
     check('Both result regions and source authority notices present','book-results' in links.sections and 'research-results' in links.sections and 'Research disclaimer' in both)
@@ -65,7 +65,7 @@ def run(base):
 
     params=dict(qp);params.update(books_page=2,research_page=3)
     _,mixed,mixed_links=page(**params)
-    check('HTML windows page independently', 'Showing <strong>51–100</strong>' in mixed and 'Showing <strong>101–150</strong>' in mixed)
+    check('HTML windows page independently', 'Showing <strong>51–100</strong>' in mixed and 'Showing <strong>101–160</strong>' in mixed)
     book_link=next((x['href'] for x in mixed_links.links if 'books_page=3' in x.get('href','') and '#book-results' in x['href']),None)
     research_link=next((x['href'] for x in mixed_links.links if 'research_page=4' in x.get('href','') and '#research-results' in x['href']),None)
     book_href=urllib.parse.parse_qs(urllib.parse.urlparse(html.unescape(book_link or '')).query)

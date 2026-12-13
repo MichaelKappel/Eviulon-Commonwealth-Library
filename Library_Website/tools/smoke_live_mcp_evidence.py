@@ -99,8 +99,8 @@ def main() -> int:
     check(all(x['annotations']['readOnlyHint'] is True for x in listed['tools']),
           'all tool annotations read-only')
     books=call(url,'eviulon_list_books',{})
-    check(len(books.get('books',[]))==14,'all 14 official books returned')
-    check(sum(x['print_pages'] for x in books['books'])==1925,'1,925 print-page source count')
+    check(len(books.get('books',[]))==15,'all 16 official books returned')
+    check(sum(x['print_pages'] for x in books['books'])==1964,'1,964 print-page source count')
     check(books.get('research_included') is False,'no implicit supplemental research')
     search=call(url,'eviulon_search',{'q':'machine identity','limit':3})
     s=search.get('results',{})

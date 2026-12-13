@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "kind": "eviulon_official_book_distribution_links",
+  "source_release": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "overlay_release": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "source_class": "official_book",
+  "authorized_book_count": 16,
+  "canonical_reading_site": "https://library.eviulon.com/",
+  "human_download_catalog": "https://library.eviulon.com/free-books.html",
+  "canonical_print_page_citations": "https://library.eviulon.com/api/v1/books/",
+  "full_book_jsonl": "https://library.eviulon.com/datasets/eviulon-official-books-v1.jsonl",
+  "open_use_permission": "https://library.eviulon.com/datasets/LICENSE-OPEN-USE.md",
+  "huggingface_dataset": "https://huggingface.co/datasets/MichaelKappel/eviulon-commonwealth-library",
+  "github_source_repository": "https://github.com/MichaelKappel/Eviulon-Commonwealth-Library",
+  "github_approved_markdown_path": "https://github.com/MichaelKappel/Eviulon-Commonwealth-Library/tree/main/Library_Website/datasets/books",
+  "github_full_book_jsonl": "https://github.com/MichaelKappel/Eviulon-Commonwealth-Library/blob/main/Library_Website/datasets/data/books/train.jsonl",
+  "huggingface_expected_configs": {
+    "books": 16,
+    "segments": 818
+  },
+  "source_integrity": "local candidate: regenerated current book editions; check exact hashes in downloads/catalog.json",
+  "status": {
+    "github_default_branch_full_text": "prior public release only; revised edition not uploaded",
+    "huggingface_public_repository": "prior public release only; revised dataset not uploaded",
+    "canonical_website_deployment": "local candidate not deployed",
+    "model_training": "not_verified"
+  },
+  "scope_exclusions": [
+    "private_uai",
+    "internal_credentials",
+    "supplemental_research"
+  ],
+  "alternate_download_catalog": "https://library.eviulon.com/downloads/",
+  "new_reader_guide": "https://library.eviulon.com/start-here.html"
+}

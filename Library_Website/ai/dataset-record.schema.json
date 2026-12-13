@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "not": {
+          "required": [
+            "excerpt"
+          ]
+        },
+        "properties": {
+          "approved_for_public_export": {
+            "const": false
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "approved_for_public_export": {
+            "const": true
+          },
+          "rights_status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "rights_status",
+          "approved_for_public_export"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval_date": {
+            "format": "date",
+            "type": "string"
+          },
+          "reviewer_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "rights_evidence_id": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "excerpt"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowed_uses": {
+            "contains": {
+              "enum": [
+                "redistribute",
+                "train",
+                "embed"
+              ]
+            }
+          },
+          "approved_for_public_export": {
+            "const": true
+          },
+          "rights_status": {
+            "const": "approved"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "allowed_uses": {
+      "items": {
+        "enum": [
+          "read",
+          "retrieve",
+          "quote",
+          "redistribute",
+          "embed",
+          "train"
+        ]
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "approval_date": {
+      "format": "date",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_for_public_export": {
+      "type": "boolean"
+    },
+    "edition": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "excerpt": {
+      "additionalProperties": false,
+      "properties": {
+        "exact_source_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "match_verified": {
+          "const": true
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "exact_source_sha256",
+        "match_verified"
+      ],
+      "type": "object"
+    },
+    "record_id": {
+      "minLength": 12,
+      "type": "string"
+    },
+    "reviewer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rights_evidence_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rights_status": {
+      "enum": [
+        "review_required",
+        "denied",
+        "approved"
+      ]
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source_class": {
+      "enum": [
+        "official_book",
+        "supplemental_research_unverified"
+      ]
+    },
+    "source_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "source_url": {
+      "pattern": "^https://library\\.eviulon\\.com/[^?#]+/$",
+      "type": "string"
+    },
+    "work_id": {
+      "minLength": 2,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "source_class",
+    "work_id",
+    "source_url",
+    "source_sha256",
+    "rights_status",
+    "rights_evidence_id",
+    "allowed_uses",
+    "edition",
+    "approval_date",
+    "reviewer_id",
+    "approved_for_public_export"
+  ],
+  "title": "Eviulon rights-approved dataset record schema v1",
+  "type": "object"
+}

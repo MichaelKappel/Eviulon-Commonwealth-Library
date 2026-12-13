@@ -1,10 +1,10 @@
 {
   "name": "The Eviulon Commonwealth Library",
   "baseUrl": "https://library.eviulon.com",
-  "version": "v3.14.4-STATIC-DELIVERY",
+  "version": "3.16.1",
   "kind": "Public page-indexed reading archive",
-  "books": 14,
-  "printPages": 1925,
+  "books": 16,
+  "printPages": 1964,
   "htmlCatalog": "/",
   "htmlPageIndex": "/index/",
   "sitemap": "/sitemap.xml",
@@ -15,8 +15,8 @@
   "agUiSse": "/ag-ui/",
   "robots": "Individual pages indexable; multi-page reading spreads noindex,follow",
   "runtime": "PHP, HTML, CSS; optional reader-only JavaScript",
-  "print_pages": 1925,
-  "source_version": "Books I–XII v2026.11.12.2; Books XIII–XIV v2026.11.17.54",
+  "print_pages": 1964,
+  "source_version": "v2026.12.13.3.16.1",
   "bookAuthority": "Official Eviulon books",
   "searchDefault": "books",
   "searchOptIn": "research",
@@ -33,7 +33,7 @@
     "apiSearch": "/api/v1/search/?q={query}&scope=books,research",
     "sitemap": "/sitemap-research.xml"
   },
-  "release_id": "v2026.11.19.3.14.4-STATIC-DELIVERY",
-  "site_version": "3.14.4",
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "site_version": "3.16.1",
   "staticDeliveryInventory": "/ai/static-delivery.json"
 }

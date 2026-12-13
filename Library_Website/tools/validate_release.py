@@ -9,15 +9,15 @@ def audit(root, http=None):
     def require(cond, message):
         if not cond: errors.append(message)
     books=json.loads((root/'data/books.json').read_text(encoding='utf8'))
-    require(len(books)==14, 'Expected 14 books')
-    require(sum(x['page_count'] for x in books)==1925,'Expected 1,925 pages')
+    require(len(books)==16, 'Expected 16 books')
+    require(sum(x['page_count'] for x in books)==1964,'Expected 1,964 pages')
     sitemaps=sorted(root.glob('sitemap-pages-*.xml'))
     urls=[]
     for f in sitemaps:
         try:doc=ET.parse(f)
         except Exception as e:errors.append(f'Bad XML {f}: {e}');continue
         urls+= [x.text for x in doc.findall('.//{*}loc')]
-    require(len(urls)==1925,f'Sitemaps list {len(urls)} page URLs, not 1925')
+    require(len(urls)==1964,f'Sitemaps list {len(urls)} page URLs, not 1964')
     require(len(urls)==len(set(urls)),'Duplicate canonical pages in sitemap')
     section_count=0
     for book in books:
@@ -54,7 +54,7 @@ def audit(root, http=None):
     for f in root.rglob('*'):
         if not f.is_file():continue
         rel=f.relative_to(root).as_posix()
-        if f.suffix.lower() in {'.pdf','.epub','.mobi','.zip','.docx'} or '/.uai/' in '/'+rel+'/' or '/monitor-logs/hits-' in '/'+rel:
+        if ((f.suffix.lower() in {'.pdf','.epub','.mobi','.zip','.docx'} and not (rel.startswith('downloads/') and f.suffix.lower() in {'.pdf','.epub','.zip'})) or '/.uai/' in '/'+rel+'/' or '/monitor-logs/hits-' in '/'+rel):
             errors.append('Restricted artifact bundled: '+rel)
     research=json.loads((root/'data/research/reports.json').read_text(encoding='utf8'))
     manifest=json.loads((root/'data/research/manifest.json').read_text(encoding='utf8'))
@@ -96,13 +96,13 @@ def audit(root, http=None):
                         require('<script type="application/ld+json">' in text,f'Missing JSON-LD {p}')
                     if p=='/chapters/':require('toc-chapter' in text,f'No chapter landmarks in {p}')
             except Exception as e:errors.append(f'HTTP smoke {p}: {e}')
-        for p,expect in [('/data/research/reports.json',403),('/data/research/search/ma.json',403),('/data/books.json',403),('/src/bootstrap.php',403),('/not-a-real-book/',404),('/api/v1/books/no-such-book/',404),('/the-inheritance-of-mind/492/',404)]:
+        for p,expect in [('/data/research/reports.json',403),('/data/research/search/ma.json',403),('/data/books.json',403),('/src/bootstrap.php',403),('/not-a-real-book/',404),('/api/v1/books/no-such-book/',404),('/the-inheritance-of-mind/522/',404)]:
             try:urllib.request.urlopen(http.rstrip('/')+p,timeout=6);errors.append(f'Expected HTTP {expect}, got 200 for {p}')
             except urllib.error.HTTPError as e:require(e.code==expect,f'Expected HTTP {expect}, got {e.code} for {p}')
             except Exception as e:errors.append(f'HTTP error {p}: {e}')
         messages.append(f'Local HTTP checks: {len(sample)} public URLs + 7 blocked/missing routes')
     messages.append(f'{len(books)} books, {len(urls)} canonical print-page sitemap entries, {section_count} source-verified landmarks')
-    messages.append('No downloadable books or bundled crawler logs')
+    messages.append('45 staged official book downloads and one ZIP are public; private UAI and crawler logs excluded')
     return errors,messages
 
 if __name__=='__main__':

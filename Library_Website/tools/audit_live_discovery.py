@@ -54,11 +54,11 @@ def main():
         for path,key in (('/sitemap.xml','sitemap_index_sha256'),('/robots.txt','robots_sha256'),('/llms.txt','llms_sha256')):
             status,head,content=request(path)
             assert status==200 and hashlib.sha256(content).hexdigest()==att['discovery'][key],('live discovery file mismatch',path)
-        assert att['discovery']['sitemap_unique_urls']==3729
-        assert att['discovery']['reading_pages_and_landings']==3702
+        assert att['discovery']['sitemap_unique_urls']==3770
+        assert att['discovery']['reading_pages_and_landings']==3743
         assert att['discovery']['topic_pages']==21
         docs=att['discovery']['sitemap_documents']
-        assert len(docs)==17
+        assert len(docs)==18
         urls=[]
         for doc in docs:
             location=doc['url']
@@ -69,14 +69,14 @@ def main():
             rows=[n.text for n in ET.fromstring(raw).findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
             assert len(rows)==doc['url_count'],('sitemap count mismatch',path)
             urls.extend(rows)
-        assert len(urls)==3729 and len(set(urls))==3729
+        assert len(urls)==3770 and len(set(urls))==3770
         urls_hash=hashlib.sha256(('\n'.join(sorted(urls))+'\n').encode()).hexdigest()
         assert urls_hash==att['discovery']['sitemap_url_set_sha256'],('live sitemap URL set SHA mismatch')
         registry=json.loads(body);g=registry['@graph'];catalog=next(n for n in g if n.get('@id','').endswith('#catalog'))
         release=next(x['value'] for x in catalog['additionalProperty'] if x['name']=='release-id')
         assert release==a.expected_release,('Deployed registry release differs',release,a.expected_release)
         works=[n for n in g if n.get('@type') in ('Book','Report')]
-        assert len(works)==224 and sum(len(n['hasPart']) for n in works)==3478
+        assert len(works)==226 and sum(len(n['hasPart']) for n in works)==3517
         etag=h.get('ETag');assert etag and 'max-age=' in h.get('Cache-Control','')
         status,_,data=request(REG,headers={'If-None-Match':etag})
         assert status==304 and not data,'registry HTTP conditional GET failure'

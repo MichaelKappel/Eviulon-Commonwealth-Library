@@ -29,7 +29,7 @@ def inventory(z,prefix=''):
  return d
 
 def tree_signature(mapping):
- lines=[(name+'\0'+hashvalue+'\n').encode('utf8') for name,hashvalue in sorted(mapping.items()) if name!='RELEASE_SYNC.json']
+ lines=[(name+'\0'+hashvalue+'\n').encode('utf8') for name,hashvalue in sorted(mapping.items()) if name not in ('RELEASE_SYNC.json','Library_Website/RELEASE_SYNC.json')]
  return {'files':len(lines),'tree_sha256':sha(b''.join(lines))}
 
 def main():

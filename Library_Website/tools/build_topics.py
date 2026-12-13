@@ -23,7 +23,7 @@ def sha(data:bytes)->str:return hashlib.sha256(data).hexdigest()
 def source_records():
     books=json.loads((ROOT/'data/books.json').read_text())
     reports=json.loads((ROOT/'data/research/reports.json').read_text())
-    assert len(books)==14 and sum(b['page_count'] for b in books)==1925
+    assert len(books)==16 and sum(b['page_count'] for b in books)==1964
     assert len(reports)==210 and sum(r['parts'] for r in reports)==1553
     records=[]
     for b in books:
@@ -43,7 +43,7 @@ def source_records():
             records.append(({'source_class':'supplemental_research_unverified','url':data['canonical_url'],
                              'title':report['title'],'number':n,'source_record_path':path.relative_to(ROOT).as_posix(),
                              'source_record_sha256':sha(path.read_bytes()),'source_group':report['id']},data['text']))
-    assert len(records)==3478
+    assert len(records)==3517
     return records
 
 def select_diverse(hits,maximum):
@@ -82,7 +82,7 @@ def build_data():
             'canonical_url':BASE+'/topics/','public_evidence_policy':{
               'classification':'books_primary_supplemental_research_unverified',
               'matching':'case_insensitive_unicode_regex_exact_phrase_with_word_boundaries',
-              'source_units_scanned':3478,'book_pages_scanned':1925,'research_sections_scanned':1553,
+              'source_units_scanned':3517,'book_pages_scanned':1964,'research_sections_scanned':1553,
               'meaning':'Lexical occurrence navigation only. Not independent verification, official research adoption, or AI model training.',
               'bounded_examples_per_topic':{'official_books':12,'supplemental_research':7},
               'no_bulk_manuscript_text':True,
@@ -98,7 +98,7 @@ def sitemap_bytes():
     for path in ['/topics/']+[f'/topics/{slug}/' for slug,_ in NAMES]:
         x=ET.SubElement(root,'{'+xmlns+'}url')
         ET.SubElement(x,'{'+xmlns+'}loc').text=BASE+path
-        ET.SubElement(x,'{'+xmlns+'}lastmod').text='2026-11-19'
+        ET.SubElement(x,'{'+xmlns+'}lastmod').text='2026-11-20'
     return ET.tostring(root,encoding='utf-8',xml_declaration=True)
 
 def dependency_digest(data_bytes):
@@ -116,7 +116,7 @@ def render(url):
 
 def validate_evidence(obj):
     assert obj['release_id']==RID and len(obj['topics'])==20
-    assert obj['public_evidence_policy']['source_units_scanned']==3478
+    assert obj['public_evidence_policy']['source_units_scanned']==3517
     for topic in obj['topics']:
         pat=re.compile(r'(?<!\w)'+re.escape(topic['name'])+r'(?!\w)',re.I)
         assert topic['book_pages']>=len(topic['book_evidence']) and topic['research_sections']>=len(topic['research_evidence'])
@@ -141,8 +141,12 @@ def build(write):
         index=ROOT/'sitemap.xml';tree=ET.parse(index);top=tree.getroot();ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
         existing=[x.text for x in top.findall('.//'+ns+'loc')]
         if BASE+'/sitemap-topics.xml' not in existing:
-            el=ET.SubElement(top,ns+'sitemap');ET.SubElement(el,ns+'loc').text=BASE+'/sitemap-topics.xml';ET.SubElement(el,ns+'lastmod').text='2026-11-19'
-            ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9');index.write_bytes(ET.tostring(top,encoding='utf-8',xml_declaration=True))
+            el=ET.SubElement(top,ns+'sitemap');ET.SubElement(el,ns+'loc').text=BASE+'/sitemap-topics.xml';ET.SubElement(el,ns+'lastmod').text='2026-11-20'
+        else:
+            for el in top.findall(ns+'sitemap'):
+                if el.findtext(ns+'loc')==BASE+'/sitemap-topics.xml':
+                    el.find(ns+'lastmod').text='2026-11-20'
+        ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9');index.write_bytes(ET.tostring(top,encoding='utf-8',xml_declaration=True))
     else:
         assert j.read_bytes()==blob,'Topic catalog stale'
         assert sm.read_bytes()==sitemap_bytes(),'Topic sitemap stale'

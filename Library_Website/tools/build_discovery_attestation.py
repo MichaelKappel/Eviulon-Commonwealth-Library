@@ -37,12 +37,12 @@ def verify_coverage(all_urls: list[str], reading_urls: set[str], topic_urls: set
         raise ValueError('noncanonical sitemap/reading/registry/topic URL')
     if len(all_urls) != len(set(all_urls)):
         raise ValueError('duplicate sitemap URL')
-    if len(reading_urls) != 3702 or len(topic_urls) != 21 or len(registry_urls) != 3702:
+    if len(reading_urls) != 3743 or len(topic_urls) != 21 or len(registry_urls) != 3743:
         raise ValueError('source or topic URL count mismatch')
     if reading_urls != registry_urls:
         raise ValueError('registry/reading URL mismatch: ' + str((len(reading_urls-registry_urls),len(registry_urls-reading_urls))))
     sitemap = set(all_urls)
-    if len(sitemap) != 3729 or not (reading_urls | topic_urls).issubset(sitemap):
+    if len(sitemap) != 3770 or not (reading_urls | topic_urls).issubset(sitemap):
         raise ValueError('sitemap missing canonical source or topic URLs')
     nav = sitemap - reading_urls - topic_urls
     expected = {BASE + x for x in ('', 'about/', 'chapters/', 'index/', 'for-agents/', 'research/')}
@@ -62,7 +62,7 @@ def build() -> dict:
     graph = registry['@graph']; works = [n for n in graph if n.get('@type') in ('Book','Report')]
     books = [n for n in works if n['@type'] == 'Book']
     reports = [n for n in works if n['@type'] == 'Report']
-    if len(books) != 14 or len(reports) != 210 or sum(len(x['hasPart']) for x in books) != 1925 or sum(len(x['hasPart']) for x in reports) != 1553:
+    if len(books) != 16 or len(reports) != 210 or sum(len(x['hasPart']) for x in books) != 1964 or sum(len(x['hasPart']) for x in reports) != 1553:
         raise ValueError('registry source inventory inconsistent')
     ids = {x['@id'] for x in graph}
     if len(ids) != len(graph) or any(n['@id'] != n['url'] + ('#book' if n['@type']=='Book' else '#research') for n in works):
@@ -74,13 +74,13 @@ def build() -> dict:
             if entry['isPartOf']['@id'] != work['@id'] or entry['@id'] != entry['url'] + ('#print-page' if work['@type']=='Book' else '#section'):
                 raise ValueError('registry part ID/parent mismatch')
             registry_urls.add(entry['url'])
-    if len(registry_urls) != 3702:
+    if len(registry_urls) != 3743:
         raise ValueError('registry canonical URLs are not unique')
     html = json.loads((ROOT/'html-cache/manifest.json').read_text(encoding='utf-8'))
-    if html['release_id'] != release or html['total'] != 3702:
+    if html['release_id'] != release or html['total'] != 3743:
         raise ValueError('stale reading HTML manifest')
     reading_urls = {BASE.rstrip('/') + x['url'] for x in html['snapshots']}
-    if len(reading_urls) != 3702:
+    if len(reading_urls) != 3743:
         raise ValueError('duplicate reading HTML canonical URL')
     topics = json.loads((ROOT/'topics-cache/manifest.json').read_text(encoding='utf-8'))
     if topics['release_id'] != release or topics['pages'] != 21:
@@ -90,8 +90,8 @@ def build() -> dict:
         raise ValueError('duplicate topic URL')
     idx = ET.parse(ROOT/'sitemap.xml').getroot()
     source_files = [x.text for x in idx.findall(NS+'sitemap/'+NS+'loc')]
-    if len(source_files) != 17 or len(set(source_files)) != 17:
-        raise ValueError('expected 17 distinct sitemap child documents')
+    if len(source_files) != 19 or len(set(source_files)) != 19:
+        raise ValueError('expected 19 distinct sitemap child documents')
     if source_files[0] != BASE+'sitemap-books.xml' or source_files[-2:] != [BASE+'sitemap-research.xml',BASE+'sitemap-topics.xml']:
         raise ValueError('sitemap order or document identities changed')
     all_urls,docs=[],[]
@@ -114,13 +114,13 @@ def build() -> dict:
       'release_id': release,
       'scope': 'local_release_package_only',
       'explanation': 'Cryptographic and set-equality assertions for published metadata, source URLs and local deployment files. Not proof of a live deployment, crawling, search indexing, source truth, training authorization or trained model.',
-      'source_classes':{'official_books':14,'official_print_pages':1925,'supplemental_unverified_reports':210,'supplemental_report_sections':1553},
+      'source_classes':{'official_books':16,'official_print_pages':1964,'supplemental_unverified_reports':210,'supplemental_report_sections':1553},
       'source_metadata_sha256':{'books_json':file_sha('data/books.json'),'reports_json':file_sha('data/research/reports.json')},
-      'registry':{'url':BASE+'ai/source-registry.jsonld','sha256':file_sha('ai/source-registry.jsonld'),'work_entities':224,'canonical_reading_urls':3702,'full_text_exported':False},
+      'registry':{'url':BASE+'ai/source-registry.jsonld','sha256':file_sha('ai/source-registry.jsonld'),'work_entities':226,'canonical_reading_urls':3743,'owner_authorized_full_book_text_in_package':True,'live_downloads_unverified':True},
       'topics':{'url':BASE+'ai/concepts.json','sha256':file_sha('ai/concepts.json'),'canonical_html_urls':21,'supplemental_evidence_unverified':True},
       'discovery':{'sitemap_index_url':BASE+'sitemap.xml','sitemap_index_sha256':file_sha('sitemap.xml'),
                    'sitemap_documents':docs,'robots_sha256':file_sha('robots.txt'),'llms_sha256':file_sha('llms.txt'),**coverage},
-      'evidence_status':{'local_file_and_url_parity':True,'public_host_reachable':None,'external_crawling_confirmed':False,'search_indexing_confirmed':False,'corpus_training_rights_granted_here':False,'external_model_training_confirmed':False}
+      'evidence_status':{'local_file_and_url_parity':True,'public_host_reachable':None,'external_crawling_confirmed':False,'search_indexing_confirmed':False,'owner_granted_training_permission_in_package':True,'external_model_training_confirmed':False}
     }
 
 
@@ -130,5 +130,5 @@ def main():
     out = (json.dumps(build(),indent=2,sort_keys=True,ensure_ascii=False)+'\n').encode('utf-8')
     if a.write:OUT.write_bytes(out)
     elif not OUT.is_file() or OUT.read_bytes()!=out:raise SystemExit('FAIL stale or missing discovery attestation')
-    print('DISCOVERY_ATTESTATION_PASS 3729 sitemap URLs = 3702 source + 21 topics + 6 navigation; 224 works 3478 units; release integrity', 'WRITE' if a.write else 'CHECK')
+    print('DISCOVERY_ATTESTATION_PASS 3770 sitemap URLs = 3743 source + 21 topics + 6 navigation; 226 works 3517 units; release integrity', 'WRITE' if a.write else 'CHECK')
 if __name__=='__main__':main()

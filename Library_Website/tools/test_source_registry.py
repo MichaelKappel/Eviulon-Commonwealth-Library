@@ -14,12 +14,12 @@ def validate():
  from build_source_registry import build
  want=build();actual=json.loads((ROOT/PATH.lstrip('/')).read_text())
  assert actual==want
- nodes=actual['@graph'];assert len(nodes)==227
+ nodes=actual['@graph'];assert len(nodes)==229
  b=[n for n in nodes if n.get('@type')=='Book'];r=[n for n in nodes if n.get('@type')=='Report']
- assert len(b)==14 and len(r)==210
- assert sum(len(n['hasPart']) for n in b)==1925
+ assert len(b)==16 and len(r)==210
+ assert sum(len(n['hasPart']) for n in b)==1964
  assert sum(len(n['hasPart']) for n in r)==1553
- canonical={x['url'] for n in b+r for x in n['hasPart']};assert len(canonical)==3478
+ canonical={x['url'] for n in b+r for x in n['hasPart']};assert len(canonical)==3517
  assert all(u.startswith('https://library.eviulon.com/') for u in canonical)
  assert all(x['@id']==x['url']+'#print-page' and x['isPartOf']=={'@id':n['@id']} and x['@type']=='CreativeWork'
             for n in b for x in n['hasPart'])
@@ -64,8 +64,8 @@ def run_http(base,strict=False):
  check('no-store' in headers.get('Cache-Control',''),'405 no-store')
  if strict:
   check(not h.get('X-Powered-By'),'Apache static served no PHP')
- print('SOURCE_REGISTRY_HTTP_PASS',count,'checks','224 works 3478 linked unit URLs')
+ print('SOURCE_REGISTRY_HTTP_PASS',count,'checks','226 works 3517 linked unit URLs')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--http');p.add_argument('--strict-web-server',action='store_true');a=p.parse_args()
- validate();print('SOURCE_REGISTRY_STRUCTURE_PASS 14 books 210 reports 3478 source-unit links')
+ validate();print('SOURCE_REGISTRY_STRUCTURE_PASS 16 books 210 reports 3517 source-unit links')
  if a.http:run_http(a.http,a.strict_web_server)

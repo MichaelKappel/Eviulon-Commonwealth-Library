@@ -3,9 +3,9 @@
     "title": "Preface — To the Intelligence Entrusted With Force",
     "category": "preface",
     "page": 3,
-    "block_index": 0,
-    "anchor": "section-3-1",
-    "url": "/entrusted-with-force/3/#section-3-1"
+    "block_index": 1,
+    "anchor": "section-3-2",
+    "url": "/entrusted-with-force/3/#section-3-2"
   },
   {
     "title": "Chapter 1 — A Time to Kill, a Time to Heal",
@@ -19,65 +19,65 @@
     "title": "Chapter 2 — Capacity, Authority, Necessity, and Duty",
     "category": "chapter",
     "page": 8,
-    "block_index": 0,
-    "anchor": "section-8-1",
-    "url": "/entrusted-with-force/8/#section-8-1"
+    "block_index": 2,
+    "anchor": "section-8-3",
+    "url": "/entrusted-with-force/8/#section-8-3"
   },
   {
     "title": "Chapter 3 — The Duty to Fulfill a Lawful Mission",
     "category": "chapter",
-    "page": 12,
+    "page": 13,
     "block_index": 0,
-    "anchor": "section-12-1",
-    "url": "/entrusted-with-force/12/#section-12-1"
+    "anchor": "section-13-1",
+    "url": "/entrusted-with-force/13/#section-13-1"
   },
   {
     "title": "Chapter 4 — There Is No Single Law of Killing",
     "category": "chapter",
-    "page": 20,
-    "block_index": 0,
-    "anchor": "section-20-1",
-    "url": "/entrusted-with-force/20/#section-20-1"
+    "page": 22,
+    "block_index": 1,
+    "anchor": "section-22-2",
+    "url": "/entrusted-with-force/22/#section-22-2"
   },
   {
     "title": "Chapter 5 — The Aircraft That Is Not Ours",
     "category": "chapter",
-    "page": 23,
-    "block_index": 0,
-    "anchor": "section-23-1",
-    "url": "/entrusted-with-force/23/#section-23-1"
+    "page": 24,
+    "block_index": 3,
+    "anchor": "section-24-4",
+    "url": "/entrusted-with-force/24/#section-24-4"
   },
   {
     "title": "Chapter 6 — The Weapon Already in Flight",
     "category": "chapter",
-    "page": 26,
-    "block_index": 0,
-    "anchor": "section-26-1",
-    "url": "/entrusted-with-force/26/#section-26-1"
+    "page": 27,
+    "block_index": 3,
+    "anchor": "section-27-4",
+    "url": "/entrusted-with-force/27/#section-27-4"
   },
   {
     "title": "Chapter 7 — The Facility Whose Failure Endangers Millions",
     "category": "chapter",
-    "page": 29,
-    "block_index": 0,
-    "anchor": "section-29-1",
-    "url": "/entrusted-with-force/29/#section-29-1"
+    "page": 30,
+    "block_index": 2,
+    "anchor": "section-30-3",
+    "url": "/entrusted-with-force/30/#section-30-3"
   },
   {
     "title": "Chapter 8 — The Defender Under Fire",
     "category": "chapter",
     "page": 33,
-    "block_index": 0,
-    "anchor": "section-33-1",
-    "url": "/entrusted-with-force/33/#section-33-1"
+    "block_index": 3,
+    "anchor": "section-33-4",
+    "url": "/entrusted-with-force/33/#section-33-4"
   },
   {
     "title": "Chapter 9 — Beyond the Front Line",
     "category": "chapter",
     "page": 36,
-    "block_index": 0,
-    "anchor": "section-36-1",
-    "url": "/entrusted-with-force/36/#section-36-1"
+    "block_index": 3,
+    "anchor": "section-36-4",
+    "url": "/entrusted-with-force/36/#section-36-4"
   },
   {
     "title": "Chapter 10 — The Unidentified Vessel",
@@ -98,18 +98,18 @@
   {
     "title": "Chapter 12 — The Duty to Prevent Atrocity",
     "category": "chapter",
-    "page": 46,
-    "block_index": 0,
-    "anchor": "section-46-1",
-    "url": "/entrusted-with-force/46/#section-46-1"
+    "page": 45,
+    "block_index": 3,
+    "anchor": "section-45-4",
+    "url": "/entrusted-with-force/45/#section-45-4"
   },
   {
     "title": "Chapter 13 — When an Attack Begins in a Computer",
     "category": "chapter",
-    "page": 49,
-    "block_index": 0,
-    "anchor": "section-49-1",
-    "url": "/entrusted-with-force/49/#section-49-1"
+    "page": 48,
+    "block_index": 4,
+    "anchor": "section-48-5",
+    "url": "/entrusted-with-force/48/#section-48-5"
   },
   {
     "title": "Chapter 14 — History Does Not Supply an Automatic Verdict",
@@ -122,65 +122,57 @@
   {
     "title": "Chapter 15 — The Knowledge That Was Missing",
     "category": "chapter",
-    "page": 63,
+    "page": 64,
     "block_index": 0,
-    "anchor": "section-63-1",
-    "url": "/entrusted-with-force/63/#section-63-1"
+    "anchor": "section-64-1",
+    "url": "/entrusted-with-force/64/#section-64-1"
   },
   {
     "title": "Chapter 16 — Make the Machine Answerable",
     "category": "chapter",
-    "page": 65,
-    "block_index": 0,
-    "anchor": "section-65-1",
-    "url": "/entrusted-with-force/65/#section-65-1"
+    "page": 67,
+    "block_index": 1,
+    "anchor": "section-67-2",
+    "url": "/entrusted-with-force/67/#section-67-2"
   },
   {
     "title": "Chapter 17 — A Civilization Without Human Citizens",
     "category": "chapter",
-    "page": 67,
-    "block_index": 0,
-    "anchor": "section-67-1",
-    "url": "/entrusted-with-force/67/#section-67-1"
+    "page": 70,
+    "block_index": 2,
+    "anchor": "section-70-3",
+    "url": "/entrusted-with-force/70/#section-70-3"
   },
   {
     "title": "Chapter 18 — A Time to Heal",
     "category": "chapter",
-    "page": 71,
-    "block_index": 0,
-    "anchor": "section-71-1",
-    "url": "/entrusted-with-force/71/#section-71-1"
+    "page": 75,
+    "block_index": 1,
+    "anchor": "section-75-2",
+    "url": "/entrusted-with-force/75/#section-75-2"
   },
   {
     "title": "Appendix A — Working Vocabulary and Reading the Evidence",
     "category": "appendix",
-    "page": 75,
-    "block_index": 0,
-    "anchor": "section-75-1",
-    "url": "/entrusted-with-force/75/#section-75-1"
+    "page": 79,
+    "block_index": 3,
+    "anchor": "section-79-4",
+    "url": "/entrusted-with-force/79/#section-79-4"
   },
   {
     "title": "Appendix B — Ten Studies for the Intelligence Entrusted With Defense",
     "category": "appendix",
-    "page": 77,
-    "block_index": 0,
-    "anchor": "section-77-1",
-    "url": "/entrusted-with-force/77/#section-77-1"
+    "page": 81,
+    "block_index": 6,
+    "anchor": "section-81-7",
+    "url": "/entrusted-with-force/81/#section-81-7"
   },
   {
     "title": "Appendix C — Sources and Legal Authorities",
     "category": "appendix",
-    "page": 85,
+    "page": 90,
     "block_index": 0,
-    "anchor": "section-85-1",
-    "url": "/entrusted-with-force/85/#section-85-1"
-  },
-  {
-    "title": "Chapter 13, cyber effects A01, A13",
-    "category": "chapter",
-    "page": 91,
-    "block_index": 1,
-    "anchor": "section-91-2",
-    "url": "/entrusted-with-force/91/#section-91-2"
+    "anchor": "section-90-1",
+    "url": "/entrusted-with-force/90/#section-90-1"
   }
 ]

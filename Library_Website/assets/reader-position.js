@@ -7,6 +7,23 @@
   const reader = document.querySelector('.reader-main .reading-surface');
   if (!reader) return;
 
+  // Optional keyboard navigation. Never take over text entry, modified keys,
+  // OS/browser shortcuts or an already-handled keyboard event.
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target?.closest?.('input,textarea,select,[contenteditable="true"]')) return;
+    const key = event.key?.toLowerCase();
+    if (key !== 'n' && key !== 'p') return;
+    const rel = key === 'n' ? 'next' : 'prev';
+    const modes = document.querySelectorAll('.reader-main .nav-mode');
+    const mode = [...modes].find(el => getComputedStyle(el).display !== 'none');
+    const target = mode?.querySelector('a.nav-link[rel="' + rel + '"]');
+    if (!target) return;
+    event.preventDefault();
+    target.click(); // also preserves the one-shot reader-position restore
+  });
+
   // Only ordinary reader Previous / Next links participate. Never intercept links.
   document.querySelectorAll('.reader-main .nav-mode a.nav-link[href]').forEach(link => {
     link.addEventListener('click', event => {

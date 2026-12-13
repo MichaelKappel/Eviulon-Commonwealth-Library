@@ -32,6 +32,3 @@ Library_Website/data/monitor-config.php
 Library_Website/data/research/parts/
 Library_Website/data/research/search/
 Library_Website/api-cache/v1/pages/
-
-# Local Visual Studio workspace
-.vs/

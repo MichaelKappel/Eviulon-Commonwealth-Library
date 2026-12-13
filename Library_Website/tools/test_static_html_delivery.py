@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate exact canonical HTTP static HTML delivery and dynamic fallbacks.
 Sampled HTTP endpoints plus --check full hash set; exhaustive canonical metadata QA
-runs separately for all 3729 HTML URLs. --strict checks Apache/LiteSpeed ETags.
+runs separately for all 3770 HTML URLs. --strict checks Apache/LiteSpeed ETags.
 """
 import argparse,hashlib,json,pathlib,urllib.request,urllib.error
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -15,7 +15,7 @@ def request(base,path,method='GET',headers=None,follow_redirects=True):
 def h(headers,key):return next((v for k,v in headers.items() if k.lower()==key.lower()),'')
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--http',required=True);ap.add_argument('--strict-web-server',action='store_true');a=ap.parse_args()
-    m=json.loads((ROOT/'html-cache/manifest.json').read_text());entries=m['snapshots'];assert len(entries)==3702
+    m=json.loads((ROOT/'html-cache/manifest.json').read_text());entries=m['snapshots'];assert len(entries)==3743
     route={r['url']:r for r in entries};count=0
     def check(cond,msg):
         nonlocal count
@@ -32,7 +32,7 @@ def main():
         urls.sort()
         if group.startswith('html-cache/books/') or len(samples)<30:
             samples.extend([urls[0],urls[len(urls)//2],urls[-1]])
-    # 14 volumes plus 210 report landings (one per report) sampled reproducibly.
+    # 15 volumes plus 210 report landings (one per report) sampled reproducibly.
     research=[p for p in sorted(route) if p.startswith('/research/')]
     samples+=research[::67]
     for path in sorted(set(samples)):
@@ -74,5 +74,5 @@ def main():
         check(h(hd,'X-Eviulon-Delivery')!='prebuilt-static-html','bogus static response '+url)
     s,hd,b=request(a.http,'/citizens-guide-to-eviulon/1-2/')
     check(s==200 and h(hd,'X-Eviulon-Delivery')!='prebuilt-static-html','two-page spread incorrectly static')
-    print('CANONICAL_HTML_HTTP_PASS',count,'checks',len(set(samples)),'sampled static URLs; all canonical 3702 source hashes checked separately')
+    print('CANONICAL_HTML_HTTP_PASS',count,'checks',len(set(samples)),'sampled static URLs; all canonical 3743 source hashes checked separately')
 if __name__=='__main__':main()

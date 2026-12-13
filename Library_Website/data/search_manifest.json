@@ -1,1 +1,7 @@
-{"term_count":11253,"shard_count":312,"page_count":1925,"source":"Merged old 12 book postings with 13–14 paperback PDF page text."}
+{
+  "term_count": 12462,
+  "shard_count": 379,
+  "page_count": 1964,
+  "source": "Current edition PDF text only",
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED"
+}

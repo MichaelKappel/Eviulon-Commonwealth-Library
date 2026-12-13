@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "claims": {
+            "items": {
+              "properties": {
+                "reviewed": {
+                  "const": true
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "reviewers": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_kind": {
+            "enum": [
+              "direct_quote",
+              "faithful_paraphrase",
+              "editorial_inference"
+            ]
+          },
+          "reviewed": {
+            "type": "boolean"
+          },
+          "source_class": {
+            "enum": [
+              "official_book",
+              "supplemental_research_unverified"
+            ]
+          },
+          "source_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "source_url": {
+            "pattern": "^https://library\\.eviulon\\.com/",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "evidence_kind",
+          "source_class",
+          "source_url",
+          "source_hash",
+          "reviewed"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "classification": {
+      "const": "editorial_interpretation"
+    },
+    "editor_id": {
+      "type": "string"
+    },
+    "reviewers": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "in_review",
+        "approved",
+        "withdrawn"
+      ]
+    },
+    "topic_slug": {
+      "pattern": "^[a-z0-9-]+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "topic_slug",
+    "status",
+    "classification",
+    "editor_id",
+    "reviewers",
+    "claims"
+  ],
+  "title": "Eviulon source-verified concept guide editorial schema v1",
+  "type": "object"
+}

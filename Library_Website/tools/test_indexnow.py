@@ -13,7 +13,7 @@ class IndexNowSafetyTests(unittest.TestCase):
             response=json.loads(stdout.getvalue())
             self.assertEqual(response['mode'],'dry-run')
             self.assertFalse(response['research_included'])
-            self.assertEqual(response['url_count'],19) # site pages + 14 book landing pages
+            self.assertEqual(response['url_count'],20) # site pages + 15 book landing pages
             self.assertTrue(all('/research/' not in x for x in response['urls']))
     def test_changed_files_must_be_canonical(self):
         with tempfile.TemporaryDirectory() as d:
@@ -21,12 +21,12 @@ class IndexNowSafetyTests(unittest.TestCase):
             with self.assertRaises(ValueError):module.urls_to_publish(ROOT,'books',False,f)
     def test_book_pages_without_research(self):
         urls=module.urls_to_publish(ROOT,'book-pages',False,None)
-        self.assertEqual(len(urls),1944)
+        self.assertEqual(len(urls),1839)
         self.assertIn('https://library.eviulon.com/the-inheritance-of-mind/491/',urls)
         self.assertFalse(any('/research/' in x for x in urls))
     def test_research_requires_explicit_opt_in(self):
         with self.assertRaises(ValueError):module.urls_to_publish(ROOT,'all',False,None)
-        self.assertEqual(len(module.urls_to_publish(ROOT,'all',True,None)),3729)
+        self.assertEqual(len(module.urls_to_publish(ROOT,'all',True,None)),3770)
     def test_requires_key_before_network(self):
         with patch.object(module.urllib.request,'urlopen',side_effect=AssertionError('Unexpected network call')):
             with contextlib.redirect_stderr(io.StringIO()):

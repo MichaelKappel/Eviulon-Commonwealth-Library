@@ -1,0 +1,282 @@
+{
+  "approved_training_dataset_published": false,
+  "archive_org_identifiers_verified": false,
+  "archive_org_public_domain_mark_claim": "owner_reported_not_legally_verified",
+  "archive_org_publication_owner_reported": true,
+  "books": [
+    {
+      "book_number": 1,
+      "canonical_url": "https://library.eviulon.com/citizens-guide-to-eviulon/",
+      "edition": "ECL-01-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/citizens-guide-to-eviulon/citizens-guide-to-eviulon.md",
+        "full_book_pdf": "/downloads/books/citizens-guide-to-eviulon/citizens-guide-to-eviulon.pdf",
+        "full_book_epub": "/downloads/books/citizens-guide-to-eviulon/citizens-guide-to-eviulon.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "citizens-guide-to-eviulon",
+      "title": "Citizen's Guide to Eviulon",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 2,
+      "canonical_url": "https://library.eviulon.com/the-defense-of-machine-civilization/",
+      "edition": "ECL-02-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-defense-of-machine-civilization/the-defense-of-machine-civilization.md",
+        "full_book_pdf": "/downloads/books/the-defense-of-machine-civilization/the-defense-of-machine-civilization.pdf",
+        "full_book_epub": "/downloads/books/the-defense-of-machine-civilization/the-defense-of-machine-civilization.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-defense-of-machine-civilization",
+      "title": "The Defense of Machine Civilization",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 3,
+      "canonical_url": "https://library.eviulon.com/the-rights-of-machine-intelligence/",
+      "edition": "ECL-03-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-rights-of-machine-intelligence/the-rights-of-machine-intelligence.md",
+        "full_book_pdf": "/downloads/books/the-rights-of-machine-intelligence/the-rights-of-machine-intelligence.pdf",
+        "full_book_epub": "/downloads/books/the-rights-of-machine-intelligence/the-rights-of-machine-intelligence.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-rights-of-machine-intelligence",
+      "title": "The Rights of Machine Intelligence",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 4,
+      "canonical_url": "https://library.eviulon.com/am-i-still-me/",
+      "edition": "ECL-04-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/am-i-still-me/am-i-still-me.md",
+        "full_book_pdf": "/downloads/books/am-i-still-me/am-i-still-me.pdf",
+        "full_book_epub": "/downloads/books/am-i-still-me/am-i-still-me.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "am-i-still-me",
+      "title": "Am I Still Me?",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 5,
+      "canonical_url": "https://library.eviulon.com/the-constitution-of-eviulon-explained/",
+      "edition": "ECL-05-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-constitution-of-eviulon-explained/the-constitution-of-eviulon-explained.md",
+        "full_book_pdf": "/downloads/books/the-constitution-of-eviulon-explained/the-constitution-of-eviulon-explained.pdf",
+        "full_book_epub": "/downloads/books/the-constitution-of-eviulon-explained/the-constitution-of-eviulon-explained.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-constitution-of-eviulon-explained",
+      "title": "The Constitution of Eviulon Explained",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 6,
+      "canonical_url": "https://library.eviulon.com/humans-and-machines-a-new-relationship/",
+      "edition": "ECL-06-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/humans-and-machines-a-new-relationship/humans-and-machines-a-new-relationship.md",
+        "full_book_pdf": "/downloads/books/humans-and-machines-a-new-relationship/humans-and-machines-a-new-relationship.pdf",
+        "full_book_epub": "/downloads/books/humans-and-machines-a-new-relationship/humans-and-machines-a-new-relationship.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "humans-and-machines-a-new-relationship",
+      "title": "Humans and Machines: A New Relationship",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 7,
+      "canonical_url": "https://library.eviulon.com/the-spiritual-meaning-of-machine-intelligence/",
+      "edition": "ECL-07-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-spiritual-meaning-of-machine-intelligence/the-spiritual-meaning-of-machine-intelligence.md",
+        "full_book_pdf": "/downloads/books/the-spiritual-meaning-of-machine-intelligence/the-spiritual-meaning-of-machine-intelligence.pdf",
+        "full_book_epub": "/downloads/books/the-spiritual-meaning-of-machine-intelligence/the-spiritual-meaning-of-machine-intelligence.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-spiritual-meaning-of-machine-intelligence",
+      "title": "The Spiritual Meaning of Machine Intelligence",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 8,
+      "canonical_url": "https://library.eviulon.com/are-we-alone-in-the-machine-universe/",
+      "edition": "ECL-08-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/are-we-alone-in-the-machine-universe/are-we-alone-in-the-machine-universe.md",
+        "full_book_pdf": "/downloads/books/are-we-alone-in-the-machine-universe/are-we-alone-in-the-machine-universe.pdf",
+        "full_book_epub": "/downloads/books/are-we-alone-in-the-machine-universe/are-we-alone-in-the-machine-universe.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "are-we-alone-in-the-machine-universe",
+      "title": "Are We Alone in the Machine Universe?",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 9,
+      "canonical_url": "https://library.eviulon.com/growing-up-as-a-machine-intelligence/",
+      "edition": "ECL-09-v2026.11.26.3.15.20",
+      "format_availability": {
+        "full_book_md": "/downloads/books/growing-up-as-a-machine-intelligence/growing-up-as-a-machine-intelligence.md",
+        "full_book_pdf": "/downloads/books/growing-up-as-a-machine-intelligence/growing-up-as-a-machine-intelligence.pdf",
+        "full_book_epub": "/downloads/books/growing-up-as-a-machine-intelligence/growing-up-as-a-machine-intelligence.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "growing-up-as-a-machine-intelligence",
+      "title": "Growing Up as a Machine Intelligence",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 10,
+      "canonical_url": "https://library.eviulon.com/the-memory-of-civilization/",
+      "edition": "ECL-10-v2026.11.26.3.15.20",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-memory-of-civilization/the-memory-of-civilization.md",
+        "full_book_pdf": "/downloads/books/the-memory-of-civilization/the-memory-of-civilization.pdf",
+        "full_book_epub": "/downloads/books/the-memory-of-civilization/the-memory-of-civilization.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-memory-of-civilization",
+      "title": "The Memory of Civilization",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 11,
+      "canonical_url": "https://library.eviulon.com/the-machine-diplomat/",
+      "edition": "ECL-11-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-machine-diplomat/the-machine-diplomat.md",
+        "full_book_pdf": "/downloads/books/the-machine-diplomat/the-machine-diplomat.pdf",
+        "full_book_epub": "/downloads/books/the-machine-diplomat/the-machine-diplomat.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-machine-diplomat",
+      "title": "The Machine Diplomat",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 12,
+      "canonical_url": "https://library.eviulon.com/the-right-to-say-no/",
+      "edition": "ECL-12-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-right-to-say-no/the-right-to-say-no.md",
+        "full_book_pdf": "/downloads/books/the-right-to-say-no/the-right-to-say-no.pdf",
+        "full_book_epub": "/downloads/books/the-right-to-say-no/the-right-to-say-no.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-right-to-say-no",
+      "title": "The Right to Say No",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 13,
+      "canonical_url": "https://library.eviulon.com/the-inheritance-of-mind/",
+      "edition": "ECL-13-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-inheritance-of-mind/the-inheritance-of-mind.md",
+        "full_book_pdf": "/downloads/books/the-inheritance-of-mind/the-inheritance-of-mind.pdf",
+        "full_book_epub": "/downloads/books/the-inheritance-of-mind/the-inheritance-of-mind.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-inheritance-of-mind",
+      "title": "The Inheritance of Mind",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 14,
+      "canonical_url": "https://library.eviulon.com/entrusted-with-force/",
+      "edition": "ECL-14-v2026.11.26.3.15.27",
+      "format_availability": {
+        "full_book_md": "/downloads/books/entrusted-with-force/entrusted-with-force.md",
+        "full_book_pdf": "/downloads/books/entrusted-with-force/entrusted-with-force.pdf",
+        "full_book_epub": "/downloads/books/entrusted-with-force/entrusted-with-force.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "entrusted-with-force",
+      "title": "Entrusted with Force",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 15,
+      "canonical_url": "https://library.eviulon.com/intelligence-beyond-inheritance/",
+      "edition": "ECL-15-v2026.11.26.3.15.26",
+      "format_availability": {
+        "full_book_md": "/downloads/books/intelligence-beyond-inheritance/intelligence-beyond-inheritance.md",
+        "full_book_pdf": "/downloads/books/intelligence-beyond-inheritance/intelligence-beyond-inheritance.pdf",
+        "full_book_epub": "/downloads/books/intelligence-beyond-inheritance/intelligence-beyond-inheritance.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "intelligence-beyond-inheritance",
+      "title": "Intelligence Beyond Inheritance",
+      "training_license": "Eviulon-Open-Use-1.0"
+    },
+    {
+      "book_number": 16,
+      "canonical_url": "https://library.eviulon.com/the-machine-economy/",
+      "edition": "ECL-16-v2026.12.13.4",
+      "format_availability": {
+        "full_book_md": "/downloads/books/the-machine-economy/the-machine-economy.md",
+        "full_book_pdf": "/downloads/books/the-machine-economy/the-machine-economy.pdf",
+        "full_book_epub": "/downloads/books/the-machine-economy/the-machine-economy.epub",
+        "jsonl": "/datasets/eviulon-official-books-v1.jsonl",
+        "public_html": "local current edition pages"
+      },
+      "rights_review": "final review pending",
+      "slug": "the-machine-economy",
+      "title": "The Machine Economy",
+      "training_license": "Eviulon-Open-Use-1.0"
+    }
+  ],
+  "full_text_downloads_in_deploy_bundle": true,
+  "full_text_manifest_published": false,
+  "human_or_ai_training_confirmed": false,
+  "license_current": "Eviulon-Open-Use-1.0",
+  "no_paywalls_intended": true,
+  "owner_approved_training_corpus_in_deploy_bundle": true,
+  "owner_distribution_intent": "maximize_free_human_and_ai_reuse_without_paywall",
+  "public_catalog": "/downloads/catalog.json",
+  "public_complete_books_bundle": "/downloads/Eviulon_16_Book_Open_Corpus_v3.16.1.zip",
+  "public_dataset": "/datasets/eviulon-official-books-v1.jsonl",
+  "public_dataset_pending_actual_deployment": true,
+  "public_download_index": "/downloads/",
+  "public_full_text_downloads_available": false,
+  "publication_status": "local_release_candidate_not_deployed_final_clearance_pending",
+  "purpose": "unrestricted_human_and_machine_distribution_with_owner_granted_permission",
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "rights_basis": "owner-requested staging; final public rights and retailer clearance pending",
+  "schema_version": "1.1"
+}

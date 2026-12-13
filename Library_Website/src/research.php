@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/research_links.php";
 /** Supplemental research interface. Public reports, never official book doctrine. */
-const RESEARCH_DISCLAIMER='Supplemental public-source research supplied for inquiry, not approved Eviulon doctrine. Assertions, dates, references and legal or technical conclusions may require independent verification. The fourteen books remain the official Eviulon library.';
+const RESEARCH_DISCLAIMER='Supplemental public-source research supplied for inquiry, not approved Eviulon doctrine. Assertions, dates, references and legal or technical conclusions may require independent verification. The sixteen books remain the official Eviulon library.';
 
 function research_records(): array { static $cache=null; return $cache??=(data_json('research/reports.json')??[]); }
 function research_find(string $group,string $slug): ?array {
@@ -74,7 +74,7 @@ function research_search(string $q,int $offset=0,int $limit=12,string $match='al
         $record=research_part($r,$part);if(!$record)continue;
         $body=$record['text'];$p=PHP_INT_MAX;
         foreach($terms as $term){$j=stripos($body,$term);if($j!==false)$p=min($p,$j);}
-        $excerpt=truncate_text(substr($body,$p===PHP_INT_MAX?0:max(0,$p-85),420),260);
+        $excerpt=truncate_text(utf8_excerpt_slice($body,$p===PHP_INT_MAX?0:max(0,$p-85),420),260);
         $results[]=['type'=>'research','authority'=>'supplemental_research_not_approved_doctrine','title'=>$r['title'],'group'=>$r['group'],
             'report_id'=>$r['id'],'section'=>$part,'sections'=>$r['parts'],'url'=>research_url($r,$part),
             'excerpt'=>$excerpt,'source_file'=>$r['source_file'],'source_sha256'=>$r['source_sha256']];
@@ -176,10 +176,10 @@ function research_index(): never {
                 'name'=>'210 supplemental research reports','itemListElement'=>$items]]);
     }
     $heading=$cat!==''?$cat.' reports — Research directory':'Research directory — Eviulon & Evulgare';
-    render_head($heading,'Supplemental research reports and source material distinct from the fourteen official books.',$path,$graph,$cat===''?'index,follow':'noindex,follow');
+    render_head($heading,'Supplemental research reports and source material distinct from the sixteen official books.',$path,$graph,$cat===''?'index,follow':'noindex,follow');
     echo '<main id="content" class="shell generic-page research-directory"><p class="eyebrow">SECONDARY REFERENCE COLLECTION</p><h1>Research reports</h1><p><strong>The books are the official Eviulon collection.</strong> These reports are supplemental research for evaluating questions and external sources.</p><aside class="research-disclaimer" role="note"><strong>Research disclaimer:</strong> '.h(RESEARCH_DISCLAIMER).'</aside>';
     echo '<p class="research-directory-summary">Browse <strong>'.number_format($total).' public reports</strong> across two supplemental collections. Select a collection below or open any report directly; no search is required.</p>';
-    echo '<p><a href="/">Return to the 14 official books →</a> · <a href="/search/">Search books and optionally research →</a></p>';
+    echo '<p><a href="/">Return to the 16 official books →</a> · <a href="/search/">Search books and optionally research →</a></p>';
     echo '<nav class="research-tabs" aria-label="Browse research collections"><a href="/research/"'.($cat===''?' aria-current="page"':'').'>All reports <strong>'.number_format($total).'</strong></a> <a href="/research/?collection=Eviulon"'.($cat==='Eviulon'?' aria-current="page"':'').'>Eviulon <strong>'.(int)$counts['Eviulon'].'</strong></a> <a href="/research/?collection=Evulgare"'.($cat==='Evulgare'?' aria-current="page"':'').'>Evulgare <strong>'.(int)$counts['Evulgare'].'</strong></a></nav>';
     foreach(['Eviulon','Evulgare'] as $group){if($cat && $cat!==$group)continue;
         echo '<section class="research-group"><h2>'.h($group).' research <small>('.(int)$counts[$group].' reports)</small></h2><ol class="research-list">';

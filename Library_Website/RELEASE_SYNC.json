@@ -1,0 +1,9 @@
+{
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "site_version": "3.16.1",
+  "book_count": 16,
+  "page_count": 1964,
+  "catalog_sha256": "e372c697ecc86e2913e7e62582e8adf88a250f69562377b668257d129a898bd5",
+  "dataset_sha256": "613b35fc030c48945d340cc0abee2461665f6e78c5ef3b29cd0c83ca19bb0f48",
+  "deployment_status": "staged_only"
+}

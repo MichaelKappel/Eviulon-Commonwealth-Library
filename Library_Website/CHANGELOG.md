@@ -1,3 +1,43 @@
+# v2026.11.20.3.14.16-OPEN-BOOKS-AMAZON-SUPPORT
+
+- Owner-authorized free public MD, original searchable PDF and EPUB downloads for all 14 official books.
+- Public verbatim Markdown JSONL dataset and machine-readable download catalog, checksums and owner permission.
+- Optional, non-affiliate Amazon links for Books I–IV and Books I–X collection; purchase never required.
+- Private .uai memory and 210 separately classified supplemental research reports not exported.
+- No live deployment or verified model training represented.
+
+---
+
+# v3.14.16 — Optional support catalog
+
+- Publisher-supplied Amazon purchase links for four official books and the separate Books I–X collection, no prices or affiliate tracking.
+- Dedicated, accessible home support section and per-book purchase buttons, while preserving free public reading.
+- Machine-readable `/ai/support-links.json`, with URL origins and external verification limits.
+- Owner reports all 14 works published to Internet Archive with Public Domain Mark 1.0; not treated as an operative license. Private text, runic `.uai` and rights policy remain unchanged.
+- No live deployment, actual Amazon listing availability, Internet Archive item audit, or model training confirmed.
+
+---
+
+# v3.14.15 — Open-corpus preparation (rights gated)
+
+- Owner intent: widest no-paywall distribution to humans and machine intelligences, subject to legally authorized reuse.
+- Privately staged 14 original MD manuscripts, searchable PDFs, EPUBs, SHA256 manifests and full-source JSONL records without source alteration.
+- Added public metadata describing per-work rights status, schema and approval runbook; NO operative training-license grant or premature public bulk downloads.
+- Rebuilt versioned static discovery/HTML snapshots and preserved official citations and protected runic memory.
+- No model training, live deployment or external dataset distribution verified.
+
+---
+
+## v3.14.14 — Rights-constrained AI ingestion readiness
+
+See `docs/AI_INGESTION_READINESS_v3.14.14.md` and `docs/INGESTION_RELEASE_CHANGELOG.md`. No training approval or live deployment.
+
+## v3.14.13 — Topic-directory readability
+
+- Accessible responsive topic cards and clearer evidence excerpts; regression test for 20 topic links and 56px grid isolation.
+- Rebuilt canonical HTML, topic snapshots, source registry and attestation, with SHA-256-based packaging.
+- No original manuscript/Runic memory modifications.
+
 ## v3.14.12 — Discovery attestation (2026-11-20)
 
 Adds static, SHA-256-bound metadata and sitemap coverage attestation, six adversarial tests, and enhanced live-readiness audit without asserting crawling, indexing, training or licensing. Original text and Runic memory preserved.

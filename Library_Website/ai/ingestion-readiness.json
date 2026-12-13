@@ -1,0 +1,56 @@
+{
+  "authoritative_sources": "canonical_online_reading_pages_and_source_registry",
+  "corpus": {
+    "lexical_topics": 20,
+    "official_books": 16,
+    "print_pages": 1964,
+    "supplemental_research_reports": 210,
+    "supplemental_research_sections": 1553
+  },
+  "evidence": {
+    "authenticated_bot_fetch": "not_verified",
+    "dataset_acceptance": "not_confirmed",
+    "independent_agent_retrieval": "not_run",
+    "live_deployment": "not_verified",
+    "local_package": "current-edition targeted preflight; full legacy QA and retailer proof pending",
+    "model_training": "not_confirmed",
+    "search_indexing": "not_verified"
+  },
+  "kind": "eviulon_ingestion_readiness_manifest",
+  "published_as": "local_release_artifact_not_live_verified",
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "resources": {
+    "agent_evaluation": "/docs/REAL_AGENT_RETRIEVAL_EVALUATION.md",
+    "book_download_bundle": "/downloads/Eviulon_16_Book_Open_Corpus_v3.16.1.zip",
+    "book_download_index": "/downloads/",
+    "concept_guide_review": "/docs/CONCEPT_GUIDE_EDITORIAL_FRAMEWORK.md",
+    "concept_guide_schema": "/ai/concept-guide.schema.json",
+    "crawler_and_host_runbook": "/docs/CRAWLER_AND_HOST_VERIFICATION.md",
+    "dashboard_contract": "/docs/INGESTION_EVIDENCE_DASHBOARD.md",
+    "dataset_review": "/docs/RIGHTS_APPROVED_DATASET_SPEC.md",
+    "dataset_schema": "/ai/dataset-record.schema.json",
+    "download_catalog": "/downloads/catalog.json",
+    "evidence_schema": "/ai/ingestion-evidence.schema.json",
+    "full_book_dataset": "/datasets/eviulon-official-books-v1.jsonl",
+    "open_distribution_plan": "/docs/OPEN_CORPUS_DISTRIBUTION_v3.14.15.md",
+    "open_distribution_schema": "/ai/open-corpus-record.schema.json",
+    "open_distribution_status": "/ai/open-corpus-status.json",
+    "owner_permission": "/datasets/LICENSE-OPEN-USE.md",
+    "public_site_sitemap": "/sitemap.xml",
+    "release_attestation": "/ai/discovery-attestation.json",
+    "retail_support_links": "/ai/support-links.json",
+    "search_engine_runbook": "/docs/SEARCH_ENGINE_VERIFICATION_RUNBOOK.md",
+    "source_registry": "/ai/source-registry.jsonld",
+    "machine_reader_outcomes": "/ai/machine-reader-outcomes.json"
+  },
+  "rights": {
+    "approved_training_dataset_export": true,
+    "bulk_manuscript_export": true,
+    "model_training_license": "Eviulon-Open-Use-1.0",
+    "policy_document": "/docs/RETRIEVAL_VS_TRAINING_RIGHTS.md",
+    "private_uai_exposure": false,
+    "public_reading_and_citation": "full_book_download_and_page_reading",
+    "third_party_research_verification": "not_confirmed"
+  },
+  "schema_version": "1.0"
+}

@@ -1,9 +1,8 @@
 cff-version: 1.2.0
-message: "Cite individual Eviulon books using their canonical print-page URL, not the GitHub source repository."
-title: "Eviulon Commonwealth Library: public discovery metadata and website source"
+message: Cite the matching edition and print revision.
+title: Eviulon Commonwealth Library
+version: 3.16.1
+date-released: 2026-12-13
 authors:
-  - name: Eviulon
-url: "https://library.eviulon.com/"
-date-released: "2026-11-18"
-type: software
-abstract: "Public metadata, stable canonical links to fourteen literary volumes, and source code for the page-based HTML reader. Full book corpus and private memory not included."
+  - name: Eviulon Commonwealth Library
+url: https://library.eviulon.com/
