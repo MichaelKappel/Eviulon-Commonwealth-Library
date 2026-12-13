@@ -7,9 +7,9 @@
   "supplemental_sections": 1553,
   "deployment_status": "local_release_candidate_not_deployed",
   "live_site_verified": false,
-  "full_book_md_count": 15,
-  "full_book_pdf_count": 15,
-  "full_book_epub_count": 15,
+  "full_book_md_count": 16,
+  "full_book_pdf_count": 16,
+  "full_book_epub_count": 16,
   "private_uai_included": false,
   "local_15_stage_qa_passed": false,
   "publication_clearance": "pending",
@@ -18,5 +18,7 @@
     "Current local edition; retailer preview, physical proof, rights/title clearance and deployment pending",
     "No external deployment or training claim"
   ],
-  "maintenance_revision": "QA2"
+  "maintenance_revision": "QA2",
+  "site_build_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED-HF1",
+  "website_hotfix": "HF1"
 }

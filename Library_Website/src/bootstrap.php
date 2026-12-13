@@ -411,8 +411,17 @@ function render_head(string $title,string $description,string $canonical,array $
 </header>
 HTML;
 }
+function website_release_metadata(): array {
+    static $meta = null;
+    if ($meta === null) {
+        $raw = @file_get_contents(__DIR__.'/../VERSION.json');
+        $decoded = $raw === false ? null : json_decode($raw, true);
+        $meta = is_array($decoded) ? $decoded : [];
+    }
+    return $meta;
+}
 function render_foot(): void {
-    echo <<<'HTML'
+    $footer = <<<'HTML'
 <footer class="site-footer" aria-label="Library footer">
   <div class="footer-inner footer-v2">
     <div class="footer-main">
@@ -452,10 +461,12 @@ function render_foot(): void {
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Eviulon · Source editions: see each volume · library v3.16.1</p>
+      <p>© 2026 Eviulon · Source editions: see each volume · library v__LIBRARY_VERSION__ · build __LIBRARY_BUILD__</p>
       <nav aria-label="Technical and discovery links">
         <a href="/openapi.json">OpenAPI</a>
-        <a href="/feeds/books.atom">Book updates</a>
+        <a href="/changelog/">Release history</a>
+        <a href="/release-status.json">Release status</a>
+        <a href="/feeds/books.atom">Book updates (Atom)</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>
@@ -463,4 +474,6 @@ function render_foot(): void {
 </footer>
 </body></html>
 HTML;
+    $meta = website_release_metadata();
+    echo str_replace(['__LIBRARY_VERSION__','__LIBRARY_BUILD__'],[h($meta['site_version']??'unknown'),h($meta['website_hotfix']??'unmarked')],$footer);
 }

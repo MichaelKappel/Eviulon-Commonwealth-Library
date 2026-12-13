@@ -1,0 +1,40 @@
+[
+  {
+    "version": "3.16.1 · HF1",
+    "date": "2026-12-13",
+    "title": "Release visibility",
+    "items": [
+      "Restore public release history and a visible build marker.",
+      "Add an uncached release-status endpoint and homepage revalidation.",
+      "No changes to book or dataset content."
+    ]
+  },
+  {
+    "version": "3.16.1",
+    "date": "2026-12-13",
+    "title": "Sixteen-volume Library",
+    "items": [
+      "Add Book XVI — The Machine Economy (124 pages).",
+      "Replace Book XI — The Machine Diplomat with the 246-page reference edition.",
+      "Synchronize 16 books, 1,964 print pages, 818 lossless text segments and 210 separate supplemental reports.",
+      "Rebuild reader, downloads, API, discovery and dataset sources."
+    ]
+  },
+  {
+    "version": "3.15.27",
+    "date": "2026-11-26",
+    "title": "Fifteen-volume baseline",
+    "items": [
+      "Include Book XV — Intelligence Beyond Inheritance.",
+      "Fifteen-book website baseline; 1,819 print pages."
+    ]
+  },
+  {
+    "version": "3.14.16",
+    "date": "2026-11-20",
+    "title": "Fourteen open books",
+    "items": [
+      "Free Markdown, PDF, EPUB and JSONL access to 14 official works; optional Amazon support."
+    ]
+  }
+]

@@ -56,6 +56,7 @@ if (in_array(strtoupper($_SERVER['REQUEST_METHOD']??'GET'),['GET','HEAD'],true)
        readfile($file);exit;
     }
 }
+if(in_array($path,['/release-status.json','/release-history.json'],true)){require __DIR__.'/index.php';exit;}
 if($path!=='/' && is_file(__DIR__.$path))return false; // Native static files
 // Development-only mapping equivalent to the .htaccess static rewrite rules.
 // Production Apache/LiteSpeed hands these files directly to the web server.

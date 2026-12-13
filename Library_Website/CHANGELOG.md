@@ -1,3 +1,27 @@
+# v3.16.1 · HF1 — Release visibility (2026-12-13)
+
+- Restore public release history and a visible build marker.
+- Add an uncached release-status endpoint and homepage revalidation.
+- No changes to book or dataset content.
+
+---
+
+# v3.16.1 — Sixteen-volume Library (2026-12-13)
+
+- Add Book XVI — The Machine Economy (124 pages).
+- Replace Book XI — The Machine Diplomat with the 246-page reference edition.
+- Synchronize 16 books, 1,964 print pages, 818 lossless text segments and 210 separate supplemental reports.
+- Rebuild reader, downloads, API, discovery and dataset sources.
+
+---
+
+# v3.15.27 — Fifteen-volume baseline (2026-11-26)
+
+- Include Book XV — Intelligence Beyond Inheritance.
+- Fifteen-book website baseline; 1,819 print pages.
+
+---
+
 # v2026.11.20.3.14.16-OPEN-BOOKS-AMAZON-SUPPORT
 
 - Owner-authorized free public MD, original searchable PDF and EPUB downloads for all 14 official books.

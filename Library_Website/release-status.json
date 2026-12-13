@@ -1,0 +1,15 @@
+{
+  "site_version": "3.16.1",
+  "site_build_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED-HF1",
+  "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
+  "release_date": "2026-12-13",
+  "official_books": 16,
+  "official_print_pages": 1964,
+  "retrieval_segments": 818,
+  "supplemental_reports": 210,
+  "book_xi_pages": 246,
+  "book_xvi_pages": 124,
+  "book_xvi_edition": "ECL-16-v2026.12.13.4",
+  "changelog": "/changelog/",
+  "verification_scope": "Packaged release identity; serving this endpoint alone does not prove all files were deployed."
+}

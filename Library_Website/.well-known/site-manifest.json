@@ -35,5 +35,8 @@
   },
   "release_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED",
   "site_version": "3.16.1",
-  "staticDeliveryInventory": "/ai/static-delivery.json"
+  "staticDeliveryInventory": "/ai/static-delivery.json",
+  "site_build_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED-HF1",
+  "release_history": "/changelog/",
+  "release_status": "/release-status.json"
 }

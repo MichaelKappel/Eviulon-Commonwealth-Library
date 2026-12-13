@@ -1,3 +1,13 @@
+# Website hotfix HF1 — December 13, 2026
+
+The 3.16.1 content release is unchanged. This website-only build restores a visible version and release history; it corrects the stale internal changelog and release-manifest download counts. Footer version comes from VERSION.json. The public /changelog/ and /release-status.json endpoints and homepage request no-store; existing canonical reading-cache behavior remains unchanged. The public Atom feed continues to describe book updates, not website build history.
+
+Deploy the contents of the corrected root ZIP, including .htaccess, directly to the actual library.eviulon.com document root. Replace existing files. Back up the previous root first. Purge host/LiteSpeed/CDN and browser caches; an existing cache can serve stale pages despite new headers. Inspect /release-status.json for build HF1, then verify homepage, Book XI (246 pages), Book XVI (124 pages), downloads and footer. If status is absent or stale, confirm the subdomain document root, archive extraction level and active PHP/rewrite configuration. No corpus update or Hugging Face upload is required for HF1.
+
+Local QA: 3,743 HTML snapshots hash-checked; 40 dynamic parity samples; 21 topic pages checked against PHP rendering; 3,770 sitemap URLs; 7,638 existing static-delivery records; 5,213 unchanged source content fingerprints. Local PHP HTTP checks confirmed homepage, cache-busted homepage, history, status, history JSON, both books, topics and downloads; direct internal source/cache and raw changelog requests returned 403. Public /changelog/ is linked from the footer; it is not added to the legacy sitemap inventory in this targeted hotfix. Production Apache/LiteSpeed and cache purge are not verified; the owner reports deploying 3.16.1, but the retrieved public homepage snapshot showed the older 3.15.27 edition. No claim of confirmed origin deployment or live HF1.
+
+---
+
 # Current deployment candidate: v2026.12.13.3.16.1
 
 Use the contents of the ROOT_DEPLOY ZIP at the document root, including hidden files. Replace the previous site tree after backup; do not merge stale page JSON, cache directories, or old corpus ZIPs. Confirm owner clearance and inspect RELEASE_CONTROL in the private master before go-live. Instructions below include inherited historical context.

@@ -117,5 +117,9 @@
   "training_approval": true,
   "training_grants_implied_by_public_domain_mark": false,
   "source_contents_unchanged": false,
-  "maintenance_revision": "QA2"
+  "maintenance_revision": "QA2",
+  "site_build_id": "v2026.12.13.3.16.1-16-BOOKS-STAGED-HF1",
+  "website_hotfix": "HF1",
+  "release_history": "/changelog/",
+  "release_status": "/release-status.json"
 }

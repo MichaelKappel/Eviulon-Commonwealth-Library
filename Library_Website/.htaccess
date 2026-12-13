@@ -1,6 +1,10 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.php index.html
 RewriteEngine On
+# Root and release-status routes must reach the current PHP release.
+RewriteRule ^$ index.php [L]
+RewriteRule ^(?:release-status|release-history)\.json$ index.php [L]
+RewriteRule ^changelog/?$ index.php [L]
 RewriteRule ^(data|src|tests|tools|private)(/|$) - [F,L,NC]
 RewriteRule ^(?:\.uai|\.git)(/|$) - [F,L,NC]
 RewriteRule ^(?:README_DEPLOY|QA_REPORT|CHANGELOG)\.md$ - [F,L,NC]

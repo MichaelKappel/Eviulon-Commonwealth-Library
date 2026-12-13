@@ -473,6 +473,25 @@ function ag_ui_router(string $method,string $path): never {
 
 if($path==='/topics/')topic_view(null);
 if(preg_match('#^/topics/([a-z0-9-]+)/$#',$path,$m))topic_view($m[1]);
+if(in_array($path,['/','/changelog/','/release-status.json','/release-history.json'],true)) {
+    header('Cache-Control: no-store, max-age=0, must-revalidate');
+    header('X-Eviulon-Site-Build: '.(string)(website_release_metadata()['site_build_id']??'unknown'));
+}
+if(in_array($path,['/release-status.json','/release-history.json'],true)) {
+    if(!in_array($method,['GET','HEAD'],true)){http_response_code(405);header('Allow: GET, HEAD');exit;}
+    header('Content-Type: application/json; charset=utf-8');
+    if($method==='GET')readfile(__DIR__.$path);
+    exit;
+}
+if($path==='/changelog/') {
+    if(!in_array($method,['GET','HEAD'],true)){http_response_code(405);header('Allow: GET, HEAD');exit;}
+    render_head('Release history | Eviulon Commonwealth Library','Website release history and build identity.','/changelog/');
+    $meta=website_release_metadata();
+    echo '<main id="content" class="shell" style="padding-top:40px;padding-bottom:64px"><p class="eyebrow">EVIULON COMMONWEALTH LIBRARY</p><h1>Release history</h1><p>Current website: <strong>v'.h($meta['site_version']??'unknown').'</strong> · build '.h($meta['website_hotfix']??'unknown').'</p><p><a href="/release-status.json">Machine-readable release status</a> · <a href="/feeds/books.atom">Book updates</a>. Live channel verification is separate from package history.</p>';
+    $history=json_decode((string)file_get_contents(__DIR__.'/release-history.json'),true);
+    foreach($history??[] as $entry){echo '<section style="margin:32px 0"><p class="eyebrow">'.h($entry['date']).'</p><h2>v'.h($entry['version']).' — '.h($entry['title']).'</h2><ul>';foreach($entry['items'] as $item)echo '<li>'.h($item).'</li>';echo '</ul></section>';}
+    echo '<p>Earlier development records are retained in the project archive. This page lists documented release milestones.</p></main>';render_foot();exit;
+}
 if($path==='/')home();
 if($path==='/about/')about();
 if($path==='/for-agents/')agent_guide();
